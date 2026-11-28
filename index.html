@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
 <head>
@@ -103,12 +104,12 @@
                     <i class="fa-brands fa-telegram"></i>
                 </div>
                 <div>
-                    <h3 class="font-serif text-xl font-bold text-white leading-tight">Заявка в Telegram</h3>
-                    <span class="text-[11px] text-suvorov-gold">Суворовская Ёлка 2026 • Ручная работа</span>
+                    <h3 class="font-serif text-xl font-bold text-white leading-tight">Заявка на Ёлку 2026 от 7Е</h3>
+                    <span class="text-[11px] text-suvorov-gold font-bold">Прочитает администратор из 7Е класса</span>
                 </div>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">
-                Заполните данные — откроется чат с <strong class="text-sky-300">@niknegrey7</strong> с уже готовым текстом вашей заявки на приобретение ёлки.
+                Заполните данные — откроется чат Telegram с уже готовым текстом вашей заявки. <strong class="text-suvorov-lightGold">Заявку прочитает администратор из 7Е класса.</strong>
             </p>
             <form onsubmit="submitTreeOrder(event, 'modal')" class="space-y-2.5">
                 <input type="text" id="modal-order-name" required placeholder="Ваше имя *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-suvorov-gold/30 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-suvorov-gold">
@@ -116,11 +117,11 @@
                 <textarea id="modal-order-comment" rows="2" placeholder="Комментарий или пожелание (необязательно)" class="w-full px-3.5 py-2 rounded-xl bg-slate-900/90 border border-suvorov-gold/30 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-suvorov-gold resize-none"></textarea>
                 <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-transform flex items-center justify-center gap-2">
                     <i class="fa-brands fa-telegram text-base"></i>
-                    <span>Отправить заявку в Telegram </span>
+                    <span>Отправить заявку администратору 7Е в Telegram</span>
                 </button>
                 <button type="button" onclick="copyAndOpenTelegram('modal')" class="w-full py-2.5 rounded-xl bg-white/5 border border-suvorov-gold/35 text-suvorov-lightGold font-bold text-[11px] active:scale-95 transition-transform flex items-center justify-center gap-1.5">
                     <i class="fa-regular fa-copy"></i>
-                    <span>Скопировать текст заявки и открыть в чате</span>
+                    <span>Скопировать текст заявки для администратора 7Е</span>
                 </button>
             </form>
         </div>
@@ -135,43 +136,18 @@
                 </div>
             </div>
             <div>
-                <span class="font-serif font-bold text-base tracking-wide text-white block leading-none">А. В. СУВОРОВ</span>
-                <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold">1730 — 1800 • Генералиссимус</span>
+                <span class="font-serif font-bold text-base tracking-wide text-white block leading-none">А. В. СУВОРОВ • 7Е КЛАСС</span>
+                <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold">1730 — 1800 • Проект 7Е класса</span>
             </div>
         </div>
 
         <button onclick="switchTab('tree')" class="px-2.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-[10px] text-emerald-300 font-bold flex items-center gap-1.5 active:scale-95 transition-transform">
             <i class="fa-solid fa-tree text-emerald-400"></i>
-            <span>Ёлка 2026</span>
+            <span>Ёлка 2026 • 7Е</span>
         </button>
     </header>
 
-    <main class="max-w-xl mx-auto px-4 space-y-5 mt-3">
-
-        <!-- ВЕРХНИЙ БАННЕР: УСТАНОВИТЬ СВОИ 3 ФОТО СУВОРОВА ИЗ ГАЛЕРЕИ -->
-        <section class="glass-card rounded-2xl p-3 border border-suvorov-gold/45 shadow-lg">
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-suvorov-gold/20 border border-suvorov-gold/30 text-suvorov-gold flex items-center justify-center text-sm shrink-0">
-                        <i class="fa-solid fa-images"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="text-xs font-bold text-white truncate">Установить свои 3 фото Суворова</div>
-                        <div class="text-[10px] text-slate-400 truncate">Из галереи телефона • сохраняются в памяти</div>
-                    </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button id="reset-photos-btn" onclick="resetCustomPhotos()" title="Сбросить на встроенные портреты" class="hidden w-9 h-9 rounded-xl bg-white/5 border border-white/15 text-slate-300 flex items-center justify-center text-xs active:scale-95">
-                        <i class="fa-solid fa-rotate-left"></i>
-                    </button>
-                    <label class="cursor-pointer px-3 py-2 rounded-xl bg-gradient-to-r from-suvorov-gold to-amber-500 text-slate-950 font-extrabold text-[11px] shadow-md flex items-center gap-1.5 active:scale-95 transition-transform">
-                        <i class="fa-solid fa-upload"></i>
-                        <span>Загрузить</span>
-                        <input type="file" id="multi-file-loader" accept="image/*" multiple class="hidden">
-                    </label>
-                </div>
-            </div>
-        </section>
+    <main class="max-w-xl mx-auto px-4 space-y-5 mt-4">
 
         <!-- ========================================================= -->
         <!-- ВКЛАДКА 1: ГЛАВНАЯ                                         -->
@@ -184,62 +160,8 @@
                     <div class="absolute -inset-2 bg-gradient-to-tr from-suvorov-gold/35 via-suvorov-crimson/30 to-suvorov-gold/25 rounded-full blur-xl opacity-85"></div>
 
                     <div class="relative w-full h-full rounded-full p-2 bg-gradient-to-b from-suvorov-gold via-suvorov-darkGold to-suvorov-crimson shadow-2xl flex items-center justify-center">
-                        <div id="hero-img-slot" class="w-full h-full rounded-full overflow-hidden border-2 border-suvorov-lightGold/90 bg-slate-950 cursor-pointer" onclick="openSlotModal('hero-img-slot', 'А. В. Суворов — Канонический портрет с белым чубом и орденами')">
-                            <!-- Встроенный SVG-портрет 1: Канонический портрет с белым чубом и орденами -->
-                            <svg viewBox="0 0 400 400" class="w-full h-full object-cover">
-                                <defs>
-                                    <radialGradient id="h-bg" cx="50%" cy="32%" r="70%">
-                                        <stop offset="0%" stop-color="#57422d"/>
-                                        <stop offset="65%" stop-color="#261b12"/>
-                                        <stop offset="100%" stop-color="#0f0b08"/>
-                                    </radialGradient>
-                                    <linearGradient id="h-hair" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#ffffff"/>
-                                        <stop offset="65%" stop-color="#e2e8f0"/>
-                                        <stop offset="100%" stop-color="#94a3b8"/>
-                                    </linearGradient>
-                                    <linearGradient id="h-face" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#fadbc0"/>
-                                        <stop offset="55%" stop-color="#eec09c"/>
-                                        <stop offset="100%" stop-color="#d4936a"/>
-                                    </linearGradient>
-                                    <linearGradient id="h-sash" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#38bdf8"/>
-                                        <stop offset="50%" stop-color="#0284c7"/>
-                                        <stop offset="100%" stop-color="#0369a1"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect width="400" height="400" fill="url(#h-bg)"/>
-                                <path d="M 75 400 Q 138 268 200 268 Q 262 268 325 400 Z" fill="#13251d"/>
-                                <path d="M 152 262 L 174 218 L 226 218 L 248 262 Z" fill="#991b1b"/>
-                                <path d="M 118 400 L 222 248 L 252 264 L 168 400 Z" fill="url(#h-sash)"/>
-                                <!-- Звезда Андрея Первозванного -->
-                                <circle cx="252" cy="348" r="28" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
-                                <polygon points="252,322 260,340 279,340 264,352 270,370 252,359 234,370 240,352 225,340 244,340" fill="#ca8a04"/>
-                                <!-- Орден Св. Георгия на шее -->
-                                <polygon points="200,252 206,266 220,266 209,275 213,288 200,280 187,288 191,275 180,266 194,266" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-                                <path d="M 176 230 L 224 230 L 219 184 L 181 184 Z" fill="#eed9c4"/>
-                                <path d="M 184 218 L 216 218 L 205 234 L 195 234 Z" fill="#ffffff"/>
-                                <!-- Лицо -->
-                                <path d="M 155 124 C 150 188 165 218 200 218 C 235 218 250 188 245 124 C 240 68 160 68 155 124 Z" fill="url(#h-face)"/>
-                                <!-- Глаза -->
-                                <ellipse cx="180" cy="129" rx="9" ry="5" fill="#ffffff"/>
-                                <circle cx="181" cy="129" r="3.6" fill="#1e3a8a"/>
-                                <ellipse cx="220" cy="129" rx="9" ry="5" fill="#ffffff"/>
-                                <circle cx="219" cy="129" r="3.6" fill="#1e3a8a"/>
-                                <!-- Брови и морщинки -->
-                                <path d="M 169 119 Q 180 113 192 121" stroke="#64748b" stroke-width="2.2" fill="none"/>
-                                <path d="M 231 119 Q 220 113 208 121" stroke="#64748b" stroke-width="2.2" fill="none"/>
-                                <path d="M 175 98 Q 200 94 225 98" stroke="#c2855c" stroke-width="1.3" fill="none"/>
-                                <!-- Нос и губы -->
-                                <path d="M 200 120 L 205 160 L 195 163 Z" fill="#c27849" opacity="0.45"/>
-                                <path d="M 185 181 Q 200 185 215 181" stroke="#991b1b" stroke-width="2.5" fill="none"/>
-                                <!-- Знаменитый белый чуб и локоны -->
-                                <path d="M 194 74 Q 200 36 207 26 Q 214 43 208 74 Z" fill="url(#h-hair)"/>
-                                <path d="M 158 108 C 132 108 132 162 154 172 C 149 145 151 124 164 114 Z" fill="url(#h-hair)"/>
-                                <path d="M 242 108 C 268 108 268 162 246 172 C 251 145 249 124 236 114 Z" fill="url(#h-hair)"/>
-                                <path d="M 155 94 Q 200 62 245 94 Q 200 78 155 94 Z" fill="url(#h-hair)"/>
-                            </svg>
+                        <div id="hero-img-slot" class="w-full h-full rounded-full overflow-hidden border-2 border-suvorov-lightGold/90 bg-slate-950 cursor-pointer flex items-center justify-center" onclick="openSlotModal('hero-img-slot', 'А. В. Суворов — Главный портрет (Проект 7Е класса)')">
+                            <img src="hero_suvorov.png" alt="А. В. Суворов — главный портрет" class="w-full h-full object-cover object-top" onerror="handleImgMissing(this, 'hero_suvorov.png')">
                         </div>
                     </div>
 
@@ -249,13 +171,23 @@
                     </div>
                 </div>
 
-                <!-- Заголовок и счётчики -->
-                <div class="space-y-1.5 pt-1">
+                <!-- Заголовок и крупная плашка 7Е класса -->
+                <div class="space-y-2.5 pt-2">
                     <span class="text-[11px] uppercase tracking-widest text-suvorov-gold font-bold block">Непобедимый гений русской армии</span>
                     <h1 class="font-serif text-3xl font-bold text-white leading-tight">
                         Александр Васильевич <br />
                         <span class="gold-gradient-text text-4xl font-black">Суворов</span>
                     </h1>
+
+                    <!-- Крупный выразительный бейдж 7Е класса -->
+                    <div class="pt-1">
+                        <div class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-suvorov-gold/25 via-amber-500/20 to-emerald-900/50 border-2 border-suvorov-gold shadow-xl">
+                            <i class="fa-solid fa-star text-suvorov-gold text-sm"></i>
+                            <span class="text-base sm:text-lg font-extrabold uppercase tracking-wider text-white">ПРОЕКТ 7Е КЛАССА • 2026</span>
+                            <i class="fa-solid fa-star text-suvorov-gold text-sm"></i>
+                        </div>
+                        <p class="text-xs text-suvorov-lightGold font-semibold mt-1.5">Сделано учениками 7Е класса</p>
+                    </div>
                 </div>
 
                 <!-- Счётчики достижений -->
@@ -283,58 +215,28 @@
 
                 <div class="grid grid-cols-3 gap-2">
                     <!-- Карточка 1 -->
-                    <div class="space-y-1 cursor-pointer group" onclick="openSlotModal('thumb-slot-1', '1. Канонический портрет А. В. Суворова с белым чубом и орденами')">
-                        <div id="thumb-slot-1" class="h-28 rounded-xl overflow-hidden border border-suvorov-gold/35 bg-slate-900 relative">
-                            <svg viewBox="0 0 200 200" class="w-full h-full object-cover">
-                                <rect width="200" height="200" fill="#261b12"/>
-                                <path d="M 40 200 Q 100 132 160 200 Z" fill="#13251d"/>
-                                <path d="M 65 200 L 122 130 L 138 140 L 88 200 Z" fill="#0284c7"/>
-                                <circle cx="130" cy="172" r="14" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-                                <circle cx="100" cy="82" r="42" fill="#f4cba6"/>
-                                <ellipse cx="89" cy="80" rx="4.5" ry="2.5" fill="#1e3a8a"/>
-                                <ellipse cx="111" cy="80" rx="4.5" ry="2.5" fill="#1e3a8a"/>
-                                <path d="M 97 44 Q 100 20 105 15 Q 109 28 105 44 Z" fill="#ffffff"/>
-                                <path d="M 66 72 Q 100 46 134 72 Z" fill="#e2e8f0"/>
-                            </svg>
+                    <div class="space-y-1 cursor-pointer group" onclick="openSlotModal('thumb-slot-1', '1. Канонический портрет А. В. Суворова (hero_suvorov.png)')">
+                        <div id="thumb-slot-1" class="h-28 rounded-xl overflow-hidden border border-suvorov-gold/35 bg-slate-900 relative flex items-center justify-center">
+                            <img src="hero_suvorov.png" alt="Портрет Суворова с чубом и орденами" class="w-full h-full object-cover object-top" onerror="handleImgMissing(this, 'hero_suvorov.png')">
                         </div>
                         <span class="text-[10px] block text-suvorov-lightGold font-bold text-center truncate">С чубом и орденами</span>
                     </div>
 
                     <!-- Карточка 2 -->
-                    <div class="space-y-1 cursor-pointer group" onclick="openSlotModal('thumb-slot-2', '2. Суворов на боевой позиции с тростью в руке')">
-                        <div id="thumb-slot-2" class="h-28 rounded-xl overflow-hidden border border-suvorov-gold/50 bg-slate-900 relative ring-1 ring-suvorov-gold/40">
-                            <svg viewBox="0 0 200 200" class="w-full h-full object-cover">
-                                <rect width="200" height="200" fill="#b48a5a"/>
-                                <rect y="85" width="200" height="115" fill="#8c673a"/>
-                                <path d="M 45 195 L 105 88 L 178 118 L 158 200 Z" fill="#16261f"/>
-                                <path d="M 96 92 L 122 72 L 136 108 Z" fill="#991b1b"/>
-                                <circle cx="92" cy="62" r="22" fill="#fadbc0"/>
-                                <path d="M 80 44 Q 92 32 104 44 Z" fill="#f8fafc"/>
-                                <rect x="142" y="142" width="28" height="20" rx="6" fill="#991b1b"/>
-                                <circle cx="148" cy="168" r="10" fill="#fadbc0"/>
-                                <line x1="148" y1="168" x2="148" y2="200" stroke="#78350f" stroke-width="5"/>
-                            </svg>
+                    <div class="space-y-1 cursor-pointer group" onclick="openSlotModal('thumb-slot-2', '2. Суворов на боевой позиции с тростью (position_suvorov.png)')">
+                        <div id="thumb-slot-2" class="h-28 rounded-xl overflow-hidden border border-suvorov-gold/50 bg-slate-900 relative ring-1 ring-suvorov-gold/40 flex items-center justify-center">
+                            <img src="position_suvorov.png" alt="Суворов на позиции с тростью" class="w-full h-full object-cover object-top" onerror="handleImgMissing(this, 'position_suvorov.png')">
                             <span class="absolute top-1 right-1 bg-suvorov-crimson text-[8px] text-white font-bold px-1.5 py-0.5 rounded">На позиции</span>
                         </div>
                         <span class="text-[10px] block text-suvorov-lightGold font-bold text-center truncate">С тростью в бою</span>
                     </div>
 
                     <!-- Карточка 3 -->
-                    <div class="space-y-1 cursor-pointer group" onclick="openSlotModal('thumb-slot-3', '3. Парадный портрет И. Крейцингера 1799 года с указующим жестом')">
-                        <div id="thumb-slot-3" class="h-28 rounded-xl overflow-hidden border border-suvorov-gold/35 bg-slate-900 relative">
-                            <svg viewBox="0 0 200 200" class="w-full h-full object-cover">
-                                <rect width="200" height="200" fill="#2c2623"/>
-                                <path d="M 72 200 L 104 82 L 166 94 L 155 200 Z" fill="#131e19"/>
-                                <path d="M 100 78 L 120 68 L 135 88 Z" fill="#dc2626"/>
-                                <circle cx="115" cy="54" r="18" fill="#eed9c4"/>
-                                <ellipse cx="115" cy="43" rx="19" ry="12" fill="#ffffff"/>
-                                <line x1="100" y1="86" x2="142" y2="152" stroke="#38bdf8" stroke-width="10"/>
-                                <line x1="94" y1="104" x2="46" y2="118" stroke="#131e19" stroke-width="8"/>
-                                <circle cx="44" cy="118" r="6" fill="#eed9c4"/>
-                                <polygon points="48,195 84,158 116,195" fill="#1e293b" stroke="#ca8a04" stroke-width="2"/>
-                            </svg>
+                    <div class="space-y-1 cursor-pointer group" onclick="openSlotModal('thumb-slot-3', '3. Парадный портрет 1799 года (parade_suvorov.png)')">
+                        <div id="thumb-slot-3" class="h-28 rounded-xl overflow-hidden border border-suvorov-gold/35 bg-slate-900 relative flex items-center justify-center">
+                            <img src="parade_suvorov.png" alt="Парадный портрет Суворова 1799 г." class="w-full h-full object-cover object-top" onerror="handleImgMissing(this, 'parade_suvorov.png')">
                         </div>
-                        <span class="text-[10px] block text-suvorov-lightGold font-bold text-center truncate">Крейцингер 1799</span>
+                        <span class="text-[10px] block text-suvorov-lightGold font-bold text-center truncate">Парадный 1799 г.</span>
                     </div>
                 </div>
             </section>
@@ -346,9 +248,9 @@
                         <i class="fa-solid fa-tree"></i>
                     </div>
                     <div>
-                        <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold block">Проект нашего 7Е класса • 2026</span>
-                        <h3 class="font-serif text-lg font-bold text-white leading-tight">Суворовская Ёлка 2026</h3>
-                        <p class="text-[11px] text-slate-300 mt-0.5">Интерактивная модель, 7 вопросов и заявка в Telegram</p>
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold block">Сделано учениками 7Е класса • 2026</span>
+                        <h3 class="font-serif text-lg font-bold text-white leading-tight">Суворовская Ёлка 2026 от 7Е</h3>
+                        <p class="text-[11px] text-slate-300 mt-0.5">Фото нашей ёлки, 7 вопросов и заявка администратору 7Е</p>
                     </div>
                 </div>
                 <i class="fa-solid fa-chevron-right text-suvorov-gold text-sm shrink-0"></i>
@@ -380,6 +282,11 @@
                     <i class="fa-regular fa-copy text-emerald-400/80 text-sm mt-1 shrink-0"></i>
                 </div>
             </section>
+
+            <!-- Футер авторства 7Е класса -->
+            <footer class="text-center pt-1 pb-2">
+                <p class="text-[11px] text-slate-400">Интерактивный исторический проект • <span class="text-suvorov-lightGold font-bold">Сделано учениками 7Е класса (2026)</span></p>
+            </footer>
         </div>
 
         <!-- ========================================================= -->
@@ -387,143 +294,87 @@
         <!-- ========================================================= -->
         <div id="tab-tree" class="tab-panel hidden space-y-5">
 
-            <!-- Заголовок и концепция проекта класса -->
+            <!-- Заголовок и концепция проекта 7Е класса -->
             <section class="glass-card rounded-3xl p-5 border border-emerald-500/40 bg-gradient-to-b from-emerald-950/50 to-suvorov-card space-y-3">
                 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
-                    <i class="fa-solid fa-sparkles"></i> Новогодний проект класса • 2026
+                    <i class="fa-solid fa-sparkles"></i> Новогодний проект 7Е класса • 2026
                 </div>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
-                    Новогодняя Ёлка 2026: <span class="gold-gradient-text">Александр Суворов и его доблестные победы</span>
+                    Новогодняя Ёлка 2026 от 7Е класса: <span class="gold-gradient-text">Александр Суворов и его доблестные победы</span>
                 </h2>
                 <p class="text-xs text-slate-200 leading-relaxed">
-                    Нашему классу выпала честь оформлять ёлку в 2026 году в стиле военной тематики <strong class="text-suvorov-lightGold">«Александра Васильевича Суворова и его доблестных побед»</strong>. Мы изучили его личные качества, сражения на протяжении 60 лет и секреты побед, чтобы отразить характер личности, его награды и духовные качества по-новогоднему.
+                    Нашему <strong class="text-suvorov-lightGold">7Е классу</strong> выпала честь оформлять ёлку в 2026 году в стиле военной тематики <strong class="text-suvorov-lightGold">«Александра Васильевича Суворова и его доблестных побед»</strong>. Ученики 7Е изучили его личные качества, сражения на протяжении 60 лет и секреты побед, чтобы отразить характер личности, его награды и духовные качества по-новогоднему.
                 </p>
                 <div class="p-3 rounded-2xl bg-black/35 border border-suvorov-gold/25 text-xs text-suvorov-lightGold flex items-start gap-2.5">
                     <i class="fa-solid fa-hands-holding-circle text-suvorov-gold text-base mt-0.5"></i>
-                    <span>Часть экспозиций и муляжей сделана <strong>своими руками</strong> — поэтому наша ЁЛКА по-особенному несёт тепло наших рук и отражает силу характера полководца!</span>
+                    <span>Часть экспозиций и муляжей сделана <strong>своими руками учениками 7Е класса</strong> — поэтому наша ЁЛКА по-особенному несёт тепло наших рук и отражает силу характера полководца!</span>
                 </div>
             </section>
 
-            <!-- Интерактивная схема-ёлка с нажимаемыми ярусами и игрушками -->
-            <section class="glass-card rounded-3xl p-4 border border-suvorov-gold/35 space-y-3">
+            <!-- ФОТО-БЛОК РЕАЛЬНОЙ ЁЛКИ 2026 И ПОДЕЛОК 7Е КЛАССА (БЕЗ РИСОВАННЫХ КАРТИНОК) -->
+            <section class="glass-card rounded-3xl p-4 border border-suvorov-gold/35 space-y-3.5">
                 <div class="flex items-center justify-between">
                     <div>
-                        <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold block">Интерактивная модель</span>
-                        <h3 class="font-serif text-xl font-bold text-white">Нажмите на игрушку или ярус</h3>
+                        <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-bold block">Фотогалерея проекта • 7Е класс</span>
+                        <h3 class="font-serif text-xl font-bold text-white">Наша Суворовская Ёлка 2026</h3>
                     </div>
-                    <span class="text-[10px] px-2 py-1 rounded-lg bg-white/5 text-slate-300">Ручная работа</span>
+                    <span class="text-[10px] px-2.5 py-1 rounded-lg bg-white/5 text-slate-300">Тапните для зума</span>
                 </div>
 
-                <!-- SVG-Ёлка с кликабельными элементами -->
-                <div class="relative w-full max-w-xs mx-auto">
-                    <svg viewBox="0 0 320 380" class="w-full h-auto select-none">
-                        <defs>
-                            <linearGradient id="tree-g1" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#15803d"/>
-                                <stop offset="100%" stop-color="#052e16"/>
-                            </linearGradient>
-                            <linearGradient id="tree-g2" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#166534"/>
-                                <stop offset="100%" stop-color="#064e3b"/>
-                            </linearGradient>
-                            <radialGradient id="star-glow" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#fef08a"/>
-                                <stop offset="100%" stop-color="#dc2626"/>
-                            </radialGradient>
-                        </defs>
-
-                        <!-- Ствол и подставка (Основание) -->
-                        <rect x="142" y="315" width="36" height="40" rx="4" fill="#451a03"/>
-                        <path d="M 95 352 L 225 352 L 235 370 L 85 370 Z" fill="#1e293b" stroke="#D4AF37" stroke-width="1.5"/>
-
-                        <!-- Ярусы ели -->
-                        <!-- Нижний ярус -->
-                        <polygon points="35,320 160,210 285,320" fill="url(#tree-g2)" stroke="#22c55e" stroke-opacity="0.35" stroke-width="1.5"/>
-                        <!-- Средний ярус -->
-                        <polygon points="55,245 160,135 265,245" fill="url(#tree-g1)" stroke="#22c55e" stroke-opacity="0.4" stroke-width="1.5"/>
-                        <!-- Верхний ярус -->
-                        <polygon points="80,165 160,65 240,165" fill="url(#tree-g2)" stroke="#4ade80" stroke-opacity="0.45" stroke-width="1.5"/>
-
-                        <!-- Гирлянда -->
-                        <path d="M 105 140 Q 160 168 215 140" fill="none" stroke="#F5E6B3" stroke-width="2" stroke-dasharray="4 4"/>
-                        <path d="M 75 220 Q 160 255 245 220" fill="none" stroke="#F5E6B3" stroke-width="2" stroke-dasharray="4 4"/>
-                        <path d="M 55 295 Q 160 330 265 295" fill="none" stroke="#F5E6B3" stroke-width="2" stroke-dasharray="4 4"/>
-
-                        <!-- 1. ЗВЕЗДА НА МАКУШКЕ (Швейцарский поход и чин Генералиссимуса) -->
-                        <g class="tree-ornament ornament-active" onclick="selectTreeItem(0)">
-                            <circle cx="160" cy="40" r="26" fill="#D4AF37" fill-opacity="0.18"/>
-                            <polygon points="160,12 168,31 188,31 172,43 178,62 160,50 142,62 148,43 132,31 152,31" fill="url(#star-glow)" stroke="#FFF7DC" stroke-width="1.5"/>
-                        </g>
-
-                        <!-- 2. ОРДЕН СВ. ГЕОРГИЯ И АНДРЕЯ ПЕРВОЗВАННОГО (Верхний ярус) -->
-                        <g class="tree-ornament" onclick="selectTreeItem(1)">
-                            <circle cx="132" cy="128" r="16" fill="#ffffff" stroke="#D4AF37" stroke-width="2.5"/>
-                            <path d="M 132 116 L 132 140 M 120 128 L 144 128" stroke="#dc2626" stroke-width="4"/>
-                            <circle cx="132" cy="128" r="4" fill="#D4AF37"/>
-                        </g>
-
-                        <!-- 3. ШПАГА «ПОБЕДИТЕЛЮ ВИЗИРЯ» И АЛЬПЫ (Верхний ярус справа) -->
-                        <g class="tree-ornament" onclick="selectTreeItem(2)">
-                            <circle cx="192" cy="134" r="15" fill="#0284c7" stroke="#F5E6B3" stroke-width="2"/>
-                            <line x1="183" y1="143" x2="201" y2="125" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="186" y1="133" x2="193" y2="140" stroke="#D4AF37" stroke-width="2.5"/>
-                        </g>
-
-                        <!-- 4. МАКЕТ КРЕПОСТИ ИЗМАИЛ (Средний ярус центр) -->
-                        <g class="tree-ornament" onclick="selectTreeItem(3)">
-                            <rect x="136" y="185" width="48" height="30" rx="6" fill="#991b1b" stroke="#D4AF37" stroke-width="2"/>
-                            <polygon points="140,185 147,174 154,185 160,174 166,185 173,174 180,185" fill="#D4AF37"/>
-                            <text x="160" y="205" text-anchor="middle" fill="#FFF7DC" font-size="9" font-weight="bold">ИЗМАИЛ</text>
-                        </g>
-
-                        <!-- 5. «НАУКА ПОБЕЖДАТЬ» И ТРЕУГОЛКА (Средний ярус по бокам) -->
-                        <g class="tree-ornament" onclick="selectTreeItem(4)">
-                            <circle cx="96" cy="212" r="15" fill="#7c2d12" stroke="#D4AF37" stroke-width="2"/>
-                            <polygon points="86,216 96,203 106,216" fill="#0f172a" stroke="#D4AF37" stroke-width="1.5"/>
-                        </g>
-
-                        <g class="tree-ornament" onclick="selectTreeItem(4)">
-                            <circle cx="224" cy="212" r="15" fill="#7c2d12" stroke="#D4AF37" stroke-width="2"/>
-                            <rect x="217" y="205" width="14" height="15" rx="2" fill="#F5E6B3"/>
-                            <line x1="220" y1="209" x2="228" y2="209" stroke="#7c2d12" stroke-width="1.5"/>
-                            <line x1="220" y1="213" x2="228" y2="213" stroke="#7c2d12" stroke-width="1.5"/>
-                        </g>
-
-                        <!-- 6. ОСНОВАНИЕ: ДЕТСКОЕ ЗАКАЛИВАНИЕ И КНИГИ ПЛУТАРХА (Нижний ярус) -->
-                        <g class="tree-ornament" onclick="selectTreeItem(5)">
-                            <rect x="92" y="274" width="136" height="30" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-                            <text x="160" y="293" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-weight="bold">ЗАКАЛИВАНИЕ • ПЛУТАРХ</text>
-                        </g>
-                    </svg>
+                <!-- Главное фото вашей Ёлки 2026 -->
+                <div id="elka-main-slot" class="relative h-72 sm:h-80 w-full rounded-2xl overflow-hidden border-2 border-suvorov-gold/45 bg-slate-950 cursor-pointer flex items-center justify-center shadow-xl" onclick="openSlotModal('elka-main-slot', 'Суворовская Ёлка 2026 — Оформление 7Е класса (elka_2026.png)')">
+                    <img src="elka_2026.png" alt="Суворовская Ёлка 2026 от 7Е класса" class="w-full h-full object-cover" onerror="handleImgMissing(this, 'elka_2026.png')">
+                    <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-950/90 border border-emerald-400/50 text-emerald-200 shadow-lg pointer-events-none">
+                        <i class="fa-solid fa-tree text-emerald-400 mr-1"></i> Главный вид • 7Е класс
+                    </span>
                 </div>
 
-                <!-- Карточка описания выбранной игрушки/яруса -->
-                <div id="tree-detail-box" class="rounded-2xl p-3.5 bg-slate-900/90 border border-suvorov-gold/40 space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <span id="tree-item-badge" class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Вершина ёлки • Звезда славы</span>
-                        <span class="text-[10px] text-slate-400">Элемент 1 из 6</span>
+                <!-- Дополнительные фото игрушек и муляжей ручной работы 7Е класса -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="space-y-1 cursor-pointer" onclick="openSlotModal('elka-detail-slot-1', 'Экспозиции и награды ручной работы 7Е класса (elka_detail_1.png)')">
+                        <div id="elka-detail-slot-1" class="h-32 rounded-xl overflow-hidden border border-suvorov-gold/35 bg-slate-950 flex items-center justify-center">
+                            <img src="elka_detail_1.png" alt="Экспозиции и награды 7Е класса" class="w-full h-full object-cover" onerror="handleImgMissing(this, 'elka_detail_1.png')">
+                        </div>
+                        <span class="text-[10px] block text-suvorov-lightGold font-bold text-center truncate">Награды и символы 7Е</span>
                     </div>
-                    <h4 id="tree-item-title" class="font-serif text-lg font-bold text-suvorov-lightGold">Швейцарский поход и чин Генералиссимуса</h4>
-                    <p id="tree-item-desc" class="text-xs text-slate-300 leading-relaxed">
-                        Венчает нашу ёлку как высший триумф: переход через Альпы (Сен-Готард, Чёртов мост, перевал Паникс) в 1799 году и присвоение высшего воинского звания Генералиссимуса российских войск.
-                    </p>
+
+                    <div class="space-y-1 cursor-pointer" onclick="openSlotModal('elka-detail-slot-2', 'Муляжи и игрушки своими руками от 7Е класса (elka_detail_2.png)')">
+                        <div id="elka-detail-slot-2" class="h-32 rounded-xl overflow-hidden border border-suvorov-gold/35 bg-slate-950 flex items-center justify-center">
+                            <img src="elka_detail_2.png" alt="Муляжи и игрушки 7Е класса" class="w-full h-full object-cover" onerror="handleImgMissing(this, 'elka_detail_2.png')">
+                        </div>
+                        <span class="text-[10px] block text-suvorov-lightGold font-bold text-center truncate">Муляжи ручной работы</span>
+                    </div>
                 </div>
 
-                <!-- Быстрые кнопки выбора ярусов -->
-                <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pt-1">
-                    <button onclick="selectTreeItem(0)" class="tree-chip px-2.5 py-1.5 rounded-lg bg-suvorov-gold text-slate-950 font-bold text-[10px] shrink-0">★ Вершина</button>
-                    <button onclick="selectTreeItem(1)" class="tree-chip px-2.5 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Ордена</button>
-                    <button onclick="selectTreeItem(2)" class="tree-chip px-2.5 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Шпага и Рымник</button>
-                    <button onclick="selectTreeItem(3)" class="tree-chip px-2.5 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Макет Измаила</button>
-                    <button onclick="selectTreeItem(4)" class="tree-chip px-2.5 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Наука побеждать</button>
-                    <button onclick="selectTreeItem(5)" class="tree-chip px-2.5 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Основание</button>
+                <!-- Интерактивный выбор тематического яруса для описания и заявки -->
+                <div class="space-y-2 pt-1">
+                    <span class="text-[10px] uppercase tracking-wider text-suvorov-gold font-bold block">Что отражено в оформлении нашей Ёлки (нажмите на тему):</span>
+                    <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1">
+                        <button onclick="selectTreeItem(0)" class="tree-chip px-3 py-1.5 rounded-lg bg-suvorov-gold text-slate-950 font-bold text-[10px] shrink-0">★ Вершина • Альпы</button>
+                        <button onclick="selectTreeItem(1)" class="tree-chip px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Боевые ордена</button>
+                        <button onclick="selectTreeItem(2)" class="tree-chip px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Шпага и Рымник</button>
+                        <button onclick="selectTreeItem(3)" class="tree-chip px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Муляж Измаила</button>
+                        <button onclick="selectTreeItem(4)" class="tree-chip px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Наука побеждать</button>
+                        <button onclick="selectTreeItem(5)" class="tree-chip px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 font-semibold text-[10px] shrink-0">Закаливание и книги</button>
+                    </div>
+
+                    <div id="tree-detail-box" class="rounded-2xl p-3.5 bg-slate-900/90 border border-suvorov-gold/40 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span id="tree-item-badge" class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Вершина ёлки • Элемент 1 из 6</span>
+                            <span class="text-[10px] text-slate-400">Экспозиция 7Е класса</span>
+                        </div>
+                        <h4 id="tree-item-title" class="font-serif text-lg font-bold text-suvorov-lightGold">Швейцарский поход и чин Генералиссимуса</h4>
+                        <p id="tree-item-desc" class="text-xs text-slate-300 leading-relaxed">
+                            Венчает нашу ёлку как высший триумф: переход через Альпы (Сен-Готард, Чёртов мост, перевал Паникс) в 1799 году и присвоение 28 октября 1799 г. высшего воинского звания Генералиссимуса российских войск.
+                        </p>
+                    </div>
                 </div>
             </section>
 
             <!-- 7 ГЛАВНЫХ ВОПРОСОВ НАШЕГО ПРОЕКТА -->
             <section class="space-y-3">
                 <div>
-                    <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold block">Исследование класса</span>
+                    <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold block">Исследование 7Е класса</span>
                     <h3 class="font-serif text-2xl font-bold text-white">7 главных вопросов при создании Ёлки</h3>
                 </div>
 
@@ -628,17 +479,17 @@
                 </div>
             </section>
 
-            <!-- Яркая карточка-призыв приобрести Ёлку + Прямая форма отправки в Telegram @niknegrey7 -->
+            <!-- Яркая карточка-призыв приобрести Ёлку + Прямая форма отправки администратору 7Е -->
             <section id="tree-order-section" class="rounded-3xl p-5 bg-gradient-to-br from-amber-500/20 via-suvorov-crimson/25 to-emerald-950/85 border-2 border-suvorov-gold shadow-2xl space-y-4">
                 <div class="text-center space-y-2">
                     <div class="w-12 h-12 rounded-2xl bg-suvorov-gold text-slate-950 mx-auto flex items-center justify-center text-xl shadow-lg">
                         <i class="fa-solid fa-star"></i>
                     </div>
                     <h3 class="font-serif text-xl font-bold text-white leading-snug">
-                        Успейте приобрести нашу Ёлку для тех, кому нужно быть сильнее, увереннее, кому нужна удача в победе!
+                        Успейте приобрести нашу Ёлку от 7Е класса для тех, кому нужно быть сильнее, увереннее, кому нужна удача в победе!
                     </h3>
                     <p class="text-xs text-slate-200 leading-relaxed">
-                        Эксклюзивная авторская композиция с игрушками и муляжами ручной работы от нашего класса. Оставьте заявку — она сразу откроется в личных сообщениях <strong class="text-sky-300">@niknegrey7</strong>.
+                        Эксклюзивная авторская композиция с игрушками и муляжами ручной работы от учеников <strong class="text-suvorov-lightGold">7Е класса</strong>. <strong class="text-emerald-300">Заявку прочитает администратор из 7Е класса.</strong>
                     </p>
                 </div>
 
@@ -660,11 +511,11 @@
                     <div class="pt-1 space-y-2">
                         <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-sky-600 text-white font-extrabold text-xs uppercase tracking-wider shadow-xl active:scale-95 transition-transform flex items-center justify-center gap-2">
                             <i class="fa-brands fa-telegram text-lg"></i>
-                            <span>Отправить заявку в Telegram</span>
+                            <span>Отправить заявку администратору 7Е в Telegram</span>
                         </button>
                         <button type="button" onclick="copyAndOpenTelegram('inline')" class="w-full py-3 rounded-2xl bg-slate-950/80 border border-suvorov-gold/45 text-suvorov-lightGold font-bold text-xs active:scale-95 transition-transform flex items-center justify-center gap-2">
                             <i class="fa-regular fa-copy text-suvorov-gold"></i>
-                            <span>Скопировать текст заявки и открыть в чате</span>
+                            <span>Скопировать текст заявки для администратора 7Е</span>
                         </button>
                     </div>
                 </form>
@@ -677,7 +528,7 @@
         <div id="tab-campaigns" class="tab-panel hidden space-y-4">
             <div class="flex items-center justify-between">
                 <div>
-                    <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold block">Летопись 63 побед</span>
+                    <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold block">Летопись 63 побед • Сделано 7Е</span>
                     <h2 class="font-serif text-2xl font-bold text-white">Великие походы и битвы</h2>
                 </div>
                 <span class="text-xs text-suvorov-gold font-bold">0 поражений</span>
@@ -704,16 +555,9 @@
 
                 <!-- 1. Туртукай и Козлуджа -->
                 <article class="campaign-card glass-card rounded-2xl overflow-hidden border border-suvorov-gold/25" data-category="turkey">
-                    <div id="camp-img-1" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden" onclick="openSlotModal('camp-img-1', 'Туртукай (1773) и Козлуджа (1774) — путь к Чёрному морю')">
-                        <svg viewBox="0 0 400 180" class="w-full h-full object-cover">
-                            <rect width="400" height="180" fill="#1e1b18"/>
-                            <path d="M 0 130 Q 120 90 250 120 T 400 100 L 400 180 L 0 180 Z" fill="#292524"/>
-                            <circle cx="310" cy="48" r="24" fill="#f59e0b" opacity="0.6"/>
-                            <path d="M 60 150 L 140 95 L 210 150 Z" fill="#14241d"/>
-                            <circle cx="140" cy="82" r="13" fill="#fadbc0"/>
-                            <line x1="145" y1="92" x2="195" y2="75" stroke="#D4AF37" stroke-width="3.5"/>
-                        </svg>
-                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent"></div>
+                    <div id="camp-img-1" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden flex items-center justify-center" onclick="openSlotModal('camp-img-1', 'Туртукай (1773) и Козлуджа (1774) — campaign_turtukai.png')">
+                        <img src="campaign_turtukai.png" alt="Туртукай и победа при Козлудже" class="w-full h-full object-cover" onerror="handleImgMissing(this, 'campaign_turtukai.png')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent pointer-events-none"></div>
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-600 text-white uppercase">1773–1774 • Турецкая война</span>
                     </div>
                     <div class="p-4 space-y-1.5">
@@ -726,15 +570,9 @@
 
                 <!-- 2. Оборона Кинбурна -->
                 <article class="campaign-card glass-card rounded-2xl overflow-hidden border border-suvorov-gold/25" data-category="turkey">
-                    <div id="camp-img-2" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden" onclick="openSlotModal('camp-img-2', 'Оборона Кинбурнской косы (1787 г.)')">
-                        <svg viewBox="0 0 400 180" class="w-full h-full object-cover">
-                            <rect width="400" height="180" fill="#0c192c"/>
-                            <rect y="115" width="400" height="65" fill="#0369a1" opacity="0.6"/>
-                            <polygon points="0,145 260,115 400,155 400,180 0,180" fill="#d6c7a9"/>
-                            <circle cx="150" cy="105" r="16" fill="#ef4444" opacity="0.75"/>
-                            <circle cx="150" cy="105" r="8" fill="#fef08a"/>
-                        </svg>
-                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent"></div>
+                    <div id="camp-img-2" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden flex items-center justify-center" onclick="openSlotModal('camp-img-2', 'Оборона Кинбурнской косы (1787 г.) — campaign_kinburn.png')">
+                        <img src="campaign_kinburn.png" alt="Подвиг на Кинбурнской косе" class="w-full h-full object-cover" onerror="handleImgMissing(this, 'campaign_kinburn.png')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent pointer-events-none"></div>
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-suvorov-crimson text-white uppercase">1787 • Оборона Кинбурна</span>
                     </div>
                     <div class="p-4 space-y-1.5">
@@ -747,15 +585,9 @@
 
                 <!-- 3. Битва при Рымнике -->
                 <article class="campaign-card glass-card rounded-2xl overflow-hidden border border-suvorov-gold/25" data-category="turkey">
-                    <div id="camp-img-3" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden" onclick="openSlotModal('camp-img-3', 'Битва при Рымнике (1789 г.) — 25 тысяч против 100 тысяч')">
-                        <svg viewBox="0 0 400 180" class="w-full h-full object-cover">
-                            <rect width="400" height="180" fill="#271c19"/>
-                            <rect y="105" width="400" height="75" fill="#3f2e21"/>
-                            <path d="M 40 160 L 180 95 L 340 160" fill="none" stroke="#D4AF37" stroke-width="3" stroke-dasharray="8 4"/>
-                            <circle cx="180" cy="82" r="14" fill="#D4AF37"/>
-                            <text x="180" y="86" text-anchor="middle" fill="#0A0E17" font-size="11" font-weight="bold">1789</text>
-                        </svg>
-                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent"></div>
+                    <div id="camp-img-3" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden flex items-center justify-center" onclick="openSlotModal('camp-img-3', 'Битва при Рымнике (1789 г.) — campaign_rymnik.png')">
+                        <img src="campaign_rymnik.png" alt="Битва при Рымнике 1789" class="w-full h-full object-cover" onerror="handleImgMissing(this, 'campaign_rymnik.png')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent pointer-events-none"></div>
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-suvorov-gold text-slate-950 uppercase">1789 • Граф Рымникский</span>
                     </div>
                     <div class="p-4 space-y-1.5">
@@ -768,18 +600,9 @@
 
                 <!-- 4. Взятие Измаила -->
                 <article class="campaign-card glass-card rounded-2xl overflow-hidden border border-suvorov-gold/25" data-category="turkey">
-                    <div id="camp-img-4" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden" onclick="openSlotModal('camp-img-4', 'Штурм неприступного Измаила (22 декабря 1790 г.)')">
-                        <svg viewBox="0 0 400 180" class="w-full h-full object-cover">
-                            <rect width="400" height="180" fill="#090d16"/>
-                            <rect x="45" y="75" width="310" height="75" fill="#3f3f46"/>
-                            <polygon points="35,75 65,42 95,75" fill="#52525b"/>
-                            <polygon points="305,75 335,42 365,75" fill="#52525b"/>
-                            <circle cx="135" cy="85" r="18" fill="#ef4444" opacity="0.85"/>
-                            <circle cx="265" cy="72" r="20" fill="#f97316" opacity="0.85"/>
-                            <line x1="165" y1="170" x2="195" y2="75" stroke="#D4AF37" stroke-width="4"/>
-                            <line x1="220" y1="170" x2="250" y2="75" stroke="#D4AF37" stroke-width="4"/>
-                        </svg>
-                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent"></div>
+                    <div id="camp-img-4" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden flex items-center justify-center" onclick="openSlotModal('camp-img-4', 'Штурм неприступного Измаила (1790 г.) — campaign_izmail.png')">
+                        <img src="campaign_izmail.png" alt="Штурм неприступного Измаила" class="w-full h-full object-cover" onerror="handleImgMissing(this, 'campaign_izmail.png')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent pointer-events-none"></div>
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-suvorov-crimson text-white uppercase">22 декабря 1790 • Измаил</span>
                     </div>
                     <div class="p-4 space-y-1.5">
@@ -792,14 +615,9 @@
 
                 <!-- 5. Польские кампании и штурм Праги -->
                 <article class="campaign-card glass-card rounded-2xl overflow-hidden border border-suvorov-gold/25" data-category="poland">
-                    <div id="camp-img-5" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden" onclick="openSlotModal('camp-img-5', 'Польские кампании (1768–1772) и штурм Праги (1794 г.)')">
-                        <svg viewBox="0 0 400 180" class="w-full h-full object-cover">
-                            <rect width="400" height="180" fill="#1e1b2e"/>
-                            <polygon points="80,150 130,65 180,150" fill="#312e81"/>
-                            <polygon points="210,150 265,55 320,150" fill="#1e3a8a"/>
-                            <circle cx="200" cy="60" r="18" fill="#D4AF37" opacity="0.8"/>
-                        </svg>
-                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent"></div>
+                    <div id="camp-img-5" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden flex items-center justify-center" onclick="openSlotModal('camp-img-5', 'Польские кампании и штурм Праги (1794 г.) — campaign_praga.png')">
+                        <img src="campaign_praga.png" alt="Полевая школа и штурм Праги" class="w-full h-full object-cover" onerror="handleImgMissing(this, 'campaign_praga.png')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent pointer-events-none"></div>
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-600 text-white uppercase">1768–1772 и 1794 • Польша</span>
                     </div>
                     <div class="p-4 space-y-1.5">
@@ -812,17 +630,9 @@
 
                 <!-- 6. Итальянский и Швейцарский походы 1799 -->
                 <article class="campaign-card glass-card rounded-2xl overflow-hidden border border-suvorov-gold/25" data-category="italy-alps">
-                    <div id="camp-img-6" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden" onclick="openSlotModal('camp-img-6', 'Итальянский и Швейцарский походы 1799 г. — Сен-Готард, Чёртов мост и Паникс')">
-                        <svg viewBox="0 0 400 180" class="w-full h-full object-cover">
-                            <rect width="400" height="180" fill="#0f172a"/>
-                            <polygon points="0,180 95,60 190,180" fill="#334155"/>
-                            <polygon points="130,180 230,35 330,180" fill="#475569"/>
-                            <polygon points="212,62 230,35 248,62 238,57 230,66 222,57" fill="#f8fafc"/>
-                            <polygon points="82,78 95,60 108,78" fill="#f8fafc"/>
-                            <ellipse cx="205" cy="130" rx="28" ry="14" fill="#e2e8f0"/>
-                            <circle cx="205" cy="100" r="8" fill="#fadbc0"/>
-                        </svg>
-                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent"></div>
+                    <div id="camp-img-6" class="relative h-44 w-full bg-slate-900 cursor-pointer overflow-hidden flex items-center justify-center" onclick="openSlotModal('camp-img-6', 'Итальянский и Швейцарский походы 1799 г. — campaign_alps.png')">
+                        <img src="campaign_alps.png" alt="Италия и Швейцарский поход 1799" class="w-full h-full object-cover" onerror="handleImgMissing(this, 'campaign_alps.png')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-suvorov-dark via-transparent to-transparent pointer-events-none"></div>
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-600 text-white uppercase">1799 • Италия и Альпы</span>
                     </div>
                     <div class="p-4 space-y-1.5">
@@ -844,7 +654,7 @@
             <!-- Три кита «Науки побеждать» -->
             <section class="space-y-3">
                 <div>
-                    <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold block">Военное искусство</span>
+                    <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold block">Военное искусство • Проект 7Е класса</span>
                     <h2 class="font-serif text-2xl font-bold text-white">Три кита «Науки побеждать»</h2>
                 </div>
 
@@ -896,7 +706,7 @@
             <!-- Интерактивная викторина из 6 вопросов -->
             <section class="space-y-3">
                 <div>
-                    <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold block">Проверьте себя</span>
+                    <span class="text-[10px] uppercase tracking-widest text-suvorov-gold font-bold block">Проверьте себя • Викторина от 7Е</span>
                     <h2 class="font-serif text-2xl font-bold text-white">Викторина: Суворов и Ёлка 2026</h2>
                 </div>
 
@@ -980,87 +790,26 @@
         }
 
         // =========================================================
-        // 2. ЗАГРУЗКА И СОХРАНЕНИЕ СВОИХ 3 ФОТО ИЗ ГАЛЕРЕИ ТЕЛЕФОНА
+        // 2. FALLBACK ДЛЯ ЛОКАЛЬНЫХ .PNG ФАЙЛОВ НА GITHUB
         // =========================================================
-        const defaultSlotsHTML = {};
-        const managedSlotIds = ['hero-img-slot', 'thumb-slot-1', 'thumb-slot-2', 'thumb-slot-3', 'camp-img-3', 'camp-img-6'];
+        function handleImgMissing(imgEl, expectedFileName) {
+            imgEl.onerror = null;
+            imgEl.style.display = 'none';
+            const parent = imgEl.parentElement;
+            if (!parent || parent.querySelector('.missing-png-badge')) return;
 
-        window.addEventListener('DOMContentLoaded', () => {
-            managedSlotIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) defaultSlotsHTML[id] = el.innerHTML;
-            });
-
-            const s1 = localStorage.getItem('suvorov_custom_1');
-            const s2 = localStorage.getItem('suvorov_custom_2');
-            const s3 = localStorage.getItem('suvorov_custom_3');
-            if (s1 || s2 || s3) {
-                document.getElementById('reset-photos-btn').classList.remove('hidden');
-            }
-            if (s1) {
-                applyPhotoToSlot('hero-img-slot', s1);
-                applyPhotoToSlot('thumb-slot-1', s1);
-            }
-            if (s2) {
-                applyPhotoToSlot('thumb-slot-2', s2);
-                applyPhotoToSlot('camp-img-3', s2);
-            }
-            if (s3) {
-                applyPhotoToSlot('thumb-slot-3', s3);
-                applyPhotoToSlot('camp-img-6', s3);
-            }
-        });
-
-        document.getElementById('multi-file-loader').addEventListener('change', function(e) {
-            const files = Array.from(e.target.files).slice(0, 3);
-            if (!files.length) return;
-
-            files.forEach((file, index) => {
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    const dataUrl = evt.target.result;
-                    if (index === 0) {
-                        applyPhotoToSlot('hero-img-slot', dataUrl);
-                        applyPhotoToSlot('thumb-slot-1', dataUrl);
-                        try { localStorage.setItem('suvorov_custom_1', dataUrl); } catch (err) {}
-                    } else if (index === 1) {
-                        applyPhotoToSlot('thumb-slot-2', dataUrl);
-                        applyPhotoToSlot('camp-img-3', dataUrl);
-                        try { localStorage.setItem('suvorov_custom_2', dataUrl); } catch (err) {}
-                    } else if (index === 2) {
-                        applyPhotoToSlot('thumb-slot-3', dataUrl);
-                        applyPhotoToSlot('camp-img-6', dataUrl);
-                        try { localStorage.setItem('suvorov_custom_3', dataUrl); } catch (err) {}
-                    }
-                };
-                reader.readAsDataURL(file);
-            });
-
-            document.getElementById('reset-photos-btn').classList.remove('hidden');
-            showToast(`Загружено фото: ${files.length} шт. Сохранено!`);
-        });
-
-        function applyPhotoToSlot(slotId, dataUrl) {
-            const slot = document.getElementById(slotId);
-            if (slot) {
-                slot.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover object-top" alt="Портрет А. В. Суворова">`;
-            }
-        }
-
-        function resetCustomPhotos() {
-            localStorage.removeItem('suvorov_custom_1');
-            localStorage.removeItem('suvorov_custom_2');
-            localStorage.removeItem('suvorov_custom_3');
-            managedSlotIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (el && defaultSlotsHTML[id]) el.innerHTML = defaultSlotsHTML[id];
-            });
-            document.getElementById('reset-photos-btn').classList.add('hidden');
-            showToast('Возвращены встроенные портреты');
+            const badge = document.createElement('div');
+            badge.className = 'missing-png-badge w-full h-full flex flex-col items-center justify-center p-2.5 text-center bg-slate-950/90';
+            badge.innerHTML = `
+                <i class="fa-regular fa-image text-suvorov-gold text-base mb-1"></i>
+                <span class="text-[10px] text-slate-300 leading-tight">Загрузите в GitHub файл:</span>
+                <span class="text-[10px] font-mono font-bold text-suvorov-lightGold mt-0.5 break-all">${expectedFileName}</span>
+            `;
+            parent.appendChild(badge);
         }
 
         // =========================================================
-        // 3. МОДАЛЬНЫЕ ОКНА И КОПИРОВАНИЕ ЦИТАТ
+        // 3. МОДАЛЬНЫЕ ОКНА, ЗАЯВКА АДМИНИСТРАТОРУ 7Е И КОПИРОВАНИЕ
         // =========================================================
         const imageModal = document.getElementById('image-modal');
         const modalContainer = document.getElementById('modal-container');
@@ -1101,7 +850,7 @@
                 : 'Александр Суворов и его доблестные победы 2026';
 
             return [
-                '🎄 Заявка на новогоднюю Ёлку 2026: «Александр Суворов и его доблестные победы»',
+                'Здравствуйте! Хочу оставить заявку на Суворовскую Ёлку 2026 (прочитает администратор из 7Е класса)',
                 `👤 Имя: ${name}`,
                 `🏫 Класс / Контакт: ${contact}`,
                 `⭐ Выбранный ярус / символ: ${activeTier}`,
@@ -1137,7 +886,7 @@
             const tgUrl = `https://t.me/niknegrey7?text=${encodeURIComponent(messageText)}`;
             if (prefix === 'modal') closeOrderModal();
 
-            showToast('Открываем чат @niknegrey7 с текстом заявки...');
+            showToast('Открываем Telegram для отправки заявки администратору 7Е...');
             window.open(tgUrl, '_blank', 'noopener,noreferrer');
         }
 
@@ -1156,7 +905,7 @@
             copyTextFallback(messageText);
 
             if (prefix === 'modal') closeOrderModal();
-            showToast('Текст заявки скопирован! Открываем @niknegrey7...');
+            showToast('Текст заявки скопирован для администратора 7Е!');
             window.open('https://t.me/niknegrey7', '_blank', 'noopener,noreferrer');
         }
 
@@ -1322,7 +1071,7 @@
                 ans: 2
             },
             {
-                q: "В каком стиле наш класс оформляет новогоднюю Ёлку в 2026 году?",
+                q: "В каком стиле 7Е класс оформляет новогоднюю Ёлку в 2026 году?",
                 opts: ["Космические открытия", "А. В. Суворов и его доблестные победы", "Сказки А. С. Пушкина", "Морской флот Петра I"],
                 ans: 1
             }
@@ -1390,3 +1139,4 @@
     </script>
 </body>
 </html>
+```
