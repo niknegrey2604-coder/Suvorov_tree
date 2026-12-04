@@ -498,29 +498,29 @@
                         Заявка на приобретение ёлки
                     </h3>
                     <p class="text-xs text-gray-300 mt-1 leading-relaxed">
-                        Успейте приобрести нашу новогоднюю ёлку для тех, кому нужно быть сильнее, увереннее и кому нужна удача в победе! Заявку прочитает <strong class="text-emerald-300">администратор из 7Е класса</strong>.
+                        Успейте приобрести нашу новогоднюю ёлку для тех, кому нужно быть сильнее, увереннее и кому нужна удача в победе! Заявку прочитает <strong class="text-emerald-300">администратор из 7Е класса</strong>. Ваши данные автоматически сохранятся в браузере, чтобы не вводить их повторно.
                     </p>
                 </div>
 
                 <div class="space-y-2.5">
                     <div>
                         <label class="block text-[11px] text-gray-300 mb-1">Ваше имя *</label>
-                        <input id="order-name" type="text" placeholder="Например: Алексей Иванов" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
+                        <input id="order-name" oninput="saveUserDraft()" type="text" placeholder="Например: Алексей Иванов" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
                     </div>
 
                     <div>
                         <label class="block text-[11px] text-gray-300 mb-1">Номер телефона *</label>
-                        <input id="order-phone" type="tel" placeholder="+7 (999) 123-45-67" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
+                        <input id="order-phone" oninput="saveUserDraft()" type="tel" placeholder="+7 (999) 123-45-67" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
                     </div>
 
                     <div>
                         <label class="block text-[11px] text-gray-300 mb-1">Класс, организация или должность</label>
-                        <input id="order-org" type="text" placeholder="Например: 7А класс / Школа / Родительский комитет" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
+                        <input id="order-org" oninput="saveUserDraft()" type="text" placeholder="Например: 7А класс / Школа / Родительский комитет" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
                     </div>
 
                     <div>
                         <label class="block text-[11px] text-gray-300 mb-1">Дополнительный контакт (Telegram / почта / кабинет)</label>
-                        <input id="order-extra" type="text" placeholder="Например: @username или каб. 304" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
+                        <input id="order-extra" oninput="saveUserDraft()" type="text" placeholder="Например: @username или каб. 304" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
                     </div>
 
                     <div>
@@ -537,7 +537,7 @@
                     </button>
 
                     <div id="site-order-success" class="hidden p-3 rounded-xl bg-emerald-950/80 border border-emerald-400/50 text-xs text-emerald-200 text-center">
-                        Заявка успешно отправлена на сайт! Администратор 7Е класса увидит её в своей панели.
+                        Заявка успешно отправлена и сохранена! Администратор 7Е класса увидит её в своей панели.
                     </div>
 
                     <div class="pt-2 border-t border-white/10">
@@ -845,7 +845,7 @@
                     </div>
                     <div>
                         <h2 class="font-serif-title text-xl font-bold text-white leading-tight">Админка 7Е • Ёлка 2026</h2>
-                        <span class="text-[11px] text-emerald-400">Статистика и заявки пользователей</span>
+                        <span class="text-[11px] text-emerald-400">Уникальные входы и заявки</span>
                     </div>
                 </div>
                 <button onclick="closeAdminPanel()" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs text-gray-200 font-semibold">
@@ -853,43 +853,52 @@
                 </button>
             </div>
 
-            <!-- Блок статистики посещений и заявок -->
+            <!-- Блок статистики уникальных посетителей и заявок -->
             <div class="grid grid-cols-3 gap-2.5">
                 <div class="glass-card rounded-2xl p-3 text-center">
-                    <div class="text-[10px] text-gray-400 uppercase">Всего визитов</div>
-                    <div id="stat-total-visits" class="font-serif-title text-2xl font-bold text-amber-300 mt-0.5">—</div>
-                    <div class="text-[10px] text-emerald-400">Общий счётчик</div>
+                    <div class="text-[10px] text-gray-400 uppercase">Уник. людей</div>
+                    <div id="stat-total-visits" class="font-serif-title text-2xl font-bold text-amber-300 mt-0.5">1</div>
+                    <div class="text-[10px] text-emerald-400">1 устр. = 1 вход</div>
                 </div>
                 <div class="glass-card rounded-2xl p-3 text-center">
-                    <div class="text-[10px] text-gray-400 uppercase">С этого устр.</div>
+                    <div class="text-[10px] text-gray-400 uppercase">Заходов с устр.</div>
                     <div id="stat-local-visits" class="font-serif-title text-2xl font-bold text-white mt-0.5">1</div>
-                    <div class="text-[10px] text-gray-400">Сессий</div>
+                    <div class="text-[10px] text-gray-400">Открытий вкладки</div>
                 </div>
                 <div class="glass-card rounded-2xl p-3 text-center">
-                    <div class="text-[10px] text-gray-400 uppercase">Пользователей</div>
+                    <div class="text-[10px] text-gray-400 uppercase">Заявок</div>
                     <div id="stat-users-count" class="font-serif-title text-2xl font-bold text-emerald-300 mt-0.5">0</div>
-                    <div class="text-[10px] text-gray-400">Оставивших заявки</div>
+                    <div class="text-[10px] text-gray-400">Отправителей</div>
                 </div>
             </div>
 
-            <!-- Переключатель разделов админки: Заявки / Облако -->
-            <div class="flex gap-2">
-                <button id="admin-subtab-orders-btn" onclick="switchAdminSubtab('orders')" class="flex-1 py-2 rounded-xl bg-amber-400 text-black font-bold text-xs">
-                    Заявки по пользователям
+            <!-- Переключатель разделов админки: Заявки / Входы / Облако -->
+            <div class="grid grid-cols-3 gap-1.5">
+                <button id="admin-subtab-orders-btn" onclick="switchAdminSubtab('orders')" class="py-2 px-1 rounded-xl bg-amber-400 text-black font-bold text-xs">
+                    Заявки
                 </button>
-                <button id="admin-subtab-sync-btn" onclick="switchAdminSubtab('sync')" class="flex-1 py-2 rounded-xl bg-[#161A24] text-gray-300 border border-amber-500/20 font-semibold text-xs">
-                    Синхронизация (Облако)
+                <button id="admin-subtab-visits-btn" onclick="switchAdminSubtab('visits')" class="py-2 px-1 rounded-xl bg-[#161A24] text-gray-300 border border-amber-500/20 font-semibold text-xs">
+                    Журнал входов
+                </button>
+                <button id="admin-subtab-sync-btn" onclick="switchAdminSubtab('sync')" class="py-2 px-1 rounded-xl bg-[#161A24] text-gray-300 border border-amber-500/20 font-semibold text-xs">
+                    Облако
                 </button>
             </div>
 
             <!-- Раздел 1: Заявки с отдельной вкладкой на каждого пользователя -->
             <div id="admin-subtab-orders" class="space-y-3">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs text-gray-400">Выберите пользователя (отдельная вкладка):</span>
-                    <button onclick="refreshAdminData()" class="text-xs text-amber-300 flex items-center gap-1">
-                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                        <span>Обновить</span>
-                    </button>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-gray-400">Отдельная вкладка на каждого:</span>
+                    <div class="flex items-center gap-3">
+                        <button onclick="refreshAdminData()" class="text-xs text-amber-300 flex items-center gap-1">
+                            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                            <span>Обновить</span>
+                        </button>
+                        <button onclick="clearAllOrders()" class="text-xs text-red-400 flex items-center gap-1">
+                            <i data-lucide="trash-2" class="w-3 h-3"></i>
+                            <span>Удалить все</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Вкладки (чипы) отдельных пользователей -->
@@ -903,11 +912,23 @@
                 </div>
             </div>
 
-            <!-- Раздел 2: Подключение общей облачной базы (Firebase) для синхронизации между телефонами -->
+            <!-- Раздел 2: Журнал уникальных входов (удаление по одному или всех сразу) -->
+            <div id="admin-subtab-visits" class="hidden space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-gray-400">Уникальные устройства (1 человек = 1 запись):</span>
+                    <button onclick="clearAllVisits()" class="px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-400/30 text-xs text-red-300 font-semibold flex items-center gap-1">
+                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                        <span>Удалить все входы</span>
+                    </button>
+                </div>
+                <div id="admin-visits-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Раздел 3: Подключение общей облачной базы (Firebase) для синхронизации между телефонами -->
             <div id="admin-subtab-sync" class="hidden glass-card rounded-3xl p-4 space-y-3">
                 <h3 class="font-serif-title text-xl font-bold text-white">Облачная база заявок (для GitHub Pages)</h3>
                 <p class="text-xs text-gray-300 leading-relaxed">
-                    По умолчанию заявки сохраняются в браузере устройства. Чтобы вы со своего телефона видели заявки, которые отправили другие люди со своих телефонов, вставьте ссылку на бесплатную базу <strong>Firebase Realtime Database</strong> (формата <code class="text-amber-300">https://ваш-проект.firebaseio.com</code>):
+                    По умолчанию заявки и входы сохраняются в браузере устройства. Чтобы вы со своего телефона видели заявки и входы с других телефонов, вставьте ссылку на бесплатную базу <strong>Firebase Realtime Database</strong> (формата <code class="text-amber-300">https://ваш-проект.firebaseio.com</code>):
                 </p>
                 <input id="firebase-url-input" type="url" placeholder="https://example-default-rtdb.firebaseio.com"
                        class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12] border border-amber-500/30 text-xs text-white">
@@ -920,7 +941,7 @@
                     </button>
                 </div>
                 <p class="text-[11px] text-gray-400 leading-relaxed">
-                    Подсказка: в Firebase Console → Realtime Database → Rules установите <code class="text-emerald-300">".read": true, ".write": true</code>, и все заявки со всех устройств будут мгновенно приходить сюда.
+                    Подсказка: в Firebase Console → Realtime Database → Rules установите <code class="text-emerald-300">".read": true, ".write": true</code>, и все заявки и уникальные входы со всех устройств будут мгновенно приходить сюда.
                 </p>
             </div>
         </div>
@@ -943,33 +964,127 @@
             'root26',
             'root2026'
         ];
-        const STORAGE_ORDERS_KEY = 'suvorov_7e_orders_v1';
-        const STORAGE_VISITS_KEY = 'suvorov_7e_local_visits_v1';
-        const STORAGE_FB_KEY = 'suvorov_7e_firebase_url_v1';
+        const STORAGE_ORDERS_KEY = 'suvorov_7e_orders_v2';
+        const STORAGE_DEVICE_ID_KEY = 'suvorov_7e_device_id_v2';
+        const STORAGE_USER_PROFILE_KEY = 'suvorov_7e_user_profile_v2';
+        const STORAGE_VISITS_LOG_KEY = 'suvorov_7e_visits_log_v2';
+        const STORAGE_LOCAL_OPEN_COUNT_KEY = 'suvorov_7e_local_opens_v2';
+        const STORAGE_FB_KEY = 'suvorov_7e_firebase_url_v2';
 
         let allOrders = [];
+        let allVisits = [];
         let selectedUserKey = null;
 
-        // ==================== УЧЁТ ПОСЕТИТЕЛЕЙ САЙТА ====================
-        async function trackVisit() {
-            // Локальный счётчик
-            let localVisits = parseInt(localStorage.getItem(STORAGE_VISITS_KEY) || '0', 10) + 1;
-            localStorage.setItem(STORAGE_VISITS_KEY, String(localVisits));
-            document.getElementById('stat-local-visits').textContent = localVisits;
+        // ==================== ПОСТОЯННЫЙ ID УСТРОЙСТВА И ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ ====================
+        function getOrCreateDeviceId() {
+            let devId = localStorage.getItem(STORAGE_DEVICE_ID_KEY);
+            if (!devId) {
+                devId = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+                localStorage.setItem(STORAGE_DEVICE_ID_KEY, devId);
+            }
+            return devId;
+        }
 
-            // Глобальный счётчик через CounterAPI (работает на статическом GitHub Pages без сервера)
+        function loadSavedUserProfile() {
             try {
-                const res = await fetch('https://api.counterapi.dev/v1/suvorov7e2026/visits/up');
+                const saved = JSON.parse(localStorage.getItem(STORAGE_USER_PROFILE_KEY) || '{}');
+                if (saved.name) document.getElementById('order-name').value = saved.name;
+                if (saved.phone) document.getElementById('order-phone').value = saved.phone;
+                if (saved.org) document.getElementById('order-org').value = saved.org;
+                if (saved.extra) document.getElementById('order-extra').value = saved.extra;
+            } catch (e) {}
+        }
+
+        function saveUserDraft() {
+            const profile = {
+                name: document.getElementById('order-name').value.trim(),
+                phone: document.getElementById('order-phone').value.trim(),
+                org: document.getElementById('order-org').value.trim(),
+                extra: document.getElementById('order-extra').value.trim()
+            };
+            localStorage.setItem(STORAGE_USER_PROFILE_KEY, JSON.stringify(profile));
+            updateCurrentDeviceVisitMeta(profile);
+        }
+
+        function updateCurrentDeviceVisitMeta(profile) {
+            const devId = getOrCreateDeviceId();
+            const visitsLog = JSON.parse(localStorage.getItem(STORAGE_VISITS_LOG_KEY) || '[]');
+            const idx = visitsLog.findIndex(v => v.deviceId === devId);
+            if (idx !== -1) {
+                if (profile.name) visitsLog[idx].userName = profile.name;
+                if (profile.phone) visitsLog[idx].userPhone = profile.phone;
+                if (profile.org) visitsLog[idx].userOrg = profile.org;
+                localStorage.setItem(STORAGE_VISITS_LOG_KEY, JSON.stringify(visitsLog));
+            }
+        }
+
+        // ==================== УЧЁТ УНИКАЛЬНЫХ ПОСЕТИТЕЛЕЙ (1 УСТРОЙСТВО = 1 ЧЕЛОВЕК) ====================
+        async function trackUniqueVisit() {
+            const devId = getOrCreateDeviceId();
+            const savedProfile = JSON.parse(localStorage.getItem(STORAGE_USER_PROFILE_KEY) || '{}');
+
+            // Считаем сколько раз открыта вкладка именно с этого браузера (справочно)
+            const localOpens = parseInt(localStorage.getItem(STORAGE_LOCAL_OPEN_COUNT_KEY) || '0', 10) + 1;
+            localStorage.setItem(STORAGE_LOCAL_OPEN_COUNT_KEY, String(localOpens));
+            document.getElementById('stat-local-visits').textContent = localOpens;
+
+            // Проверяем журнал уникальных устройств в localStorage
+            const visitsLog = JSON.parse(localStorage.getItem(STORAGE_VISITS_LOG_KEY) || '[]');
+            const existingIdx = visitsLog.findIndex(v => v.deviceId === devId);
+            const nowStr = new Date().toLocaleString('ru-RU');
+            let isFirstVisitForThisDevice = false;
+
+            if (existingIdx === -1) {
+                isFirstVisitForThisDevice = true;
+                visitsLog.push({
+                    deviceId: devId,
+                    userName: savedProfile.name || 'Неизвестный посетитель',
+                    userPhone: savedProfile.phone || '',
+                    userOrg: savedProfile.org || '',
+                    firstVisit: nowStr,
+                    lastVisit: nowStr,
+                    openCount: 1,
+                    deviceInfo: `${navigator.platform || 'Устройство'} (${window.innerWidth}x${window.innerHeight})`
+                });
+            } else {
+                visitsLog[existingIdx].lastVisit = nowStr;
+                visitsLog[existingIdx].openCount = (visitsLog[existingIdx].openCount || 1) + 1;
+                if (savedProfile.name) visitsLog[existingIdx].userName = savedProfile.name;
+                if (savedProfile.phone) visitsLog[existingIdx].userPhone = savedProfile.phone;
+                if (savedProfile.org) visitsLog[existingIdx].userOrg = savedProfile.org;
+            }
+            localStorage.setItem(STORAGE_VISITS_LOG_KEY, JSON.stringify(visitsLog));
+
+            // Глобальный счётчик уникальных устройств (увеличиваем ТОЛЬКО при первом заходе с устройства!)
+            try {
+                const endpoint = isFirstVisitForThisDevice
+                    ? 'https://api.counterapi.dev/v1/suvorov7e2026unique/visits/up'
+                    : 'https://api.counterapi.dev/v1/suvorov7e2026unique/visits';
+                const res = await fetch(endpoint);
                 if (res.ok) {
                     const data = await res.json();
                     if (data && typeof data.count === 'number') {
-                        document.getElementById('stat-total-visits').textContent = data.count;
-                        return;
+                        document.getElementById('stat-total-visits').textContent = Math.max(data.count, visitsLog.length);
                     }
+                } else {
+                    document.getElementById('stat-total-visits').textContent = visitsLog.length;
                 }
-            } catch (e) {}
+            } catch (e) {
+                document.getElementById('stat-total-visits').textContent = visitsLog.length;
+            }
 
-            document.getElementById('stat-total-visits').textContent = localVisits;
+            // Если подключен Firebase — синхронизируем запись уникального устройства
+            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
+            if (fbUrl) {
+                try {
+                    const currentRecord = visitsLog.find(v => v.deviceId === devId);
+                    await fetch(`${fbUrl}/visits/${devId}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(currentRecord)
+                    });
+                } catch (e) {}
+            }
         }
 
         // ==================== ОБРАБОТКА ОТСУТСТВУЮЩИХ PNG ФАЙЛОВ ====================
@@ -1084,8 +1199,13 @@
                 return;
             }
 
+            // Сохраняем профиль пользователя в браузере навсегда
+            saveUserDraft();
+
+            const devId = getOrCreateDeviceId();
             const newEntry = {
                 id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                deviceId: devId,
                 name: vals.name || 'Гость без имени',
                 phone: vals.phone || 'Телефон не указан',
                 org: vals.org || 'Не указано',
@@ -1106,20 +1226,30 @@
             const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
             if (fbUrl) {
                 try {
-                    await fetch(`${fbUrl}/orders.json`, {
-                        method: 'POST',
+                    await fetch(`${fbUrl}/orders/${newEntry.id}.json`, {
+                        method: 'PUT',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(newEntry)
                     });
+                    const visitsLog = JSON.parse(localStorage.getItem(STORAGE_VISITS_LOG_KEY) || '[]');
+                    const devRec = visitsLog.find(v => v.deviceId === devId);
+                    if (devRec) {
+                        await fetch(`${fbUrl}/visits/${devId}.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(devRec)
+                        });
+                    }
                 } catch (e) {}
             }
 
             document.getElementById('site-order-success').classList.remove('hidden');
             document.getElementById('order-note').value = '';
-            showToast('Заявка отправлена на сайт!');
+            showToast('Заявка отправлена и сохранена!');
         }
 
         function sendOrder(platform) {
+            saveUserDraft();
             const vals = getOrderFormValues();
             const message =
                 `🎄 Заявка на новогоднюю ёлку 2026 «А. В. Суворов» (7Е класс)\n` +
@@ -1180,17 +1310,16 @@
         }
 
         function switchAdminSubtab(tab) {
-            const isOrders = tab === 'orders';
-            document.getElementById('admin-subtab-orders').classList.toggle('hidden', !isOrders);
-            document.getElementById('admin-subtab-sync').classList.toggle('hidden', isOrders);
+            document.getElementById('admin-subtab-orders').classList.toggle('hidden', tab !== 'orders');
+            document.getElementById('admin-subtab-visits').classList.toggle('hidden', tab !== 'visits');
+            document.getElementById('admin-subtab-sync').classList.toggle('hidden', tab !== 'sync');
 
-            document.getElementById('admin-subtab-orders-btn').className = isOrders
-                ? 'flex-1 py-2 rounded-xl bg-amber-400 text-black font-bold text-xs'
-                : 'flex-1 py-2 rounded-xl bg-[#161A24] text-gray-300 border border-amber-500/20 font-semibold text-xs';
+            const activeCls = 'py-2 px-1 rounded-xl bg-amber-400 text-black font-bold text-xs';
+            const inactiveCls = 'py-2 px-1 rounded-xl bg-[#161A24] text-gray-300 border border-amber-500/20 font-semibold text-xs';
 
-            document.getElementById('admin-subtab-sync-btn').className = !isOrders
-                ? 'flex-1 py-2 rounded-xl bg-amber-400 text-black font-bold text-xs'
-                : 'flex-1 py-2 rounded-xl bg-[#161A24] text-gray-300 border border-amber-500/20 font-semibold text-xs';
+            document.getElementById('admin-subtab-orders-btn').className = tab === 'orders' ? activeCls : inactiveCls;
+            document.getElementById('admin-subtab-visits-btn').className = tab === 'visits' ? activeCls : inactiveCls;
+            document.getElementById('admin-subtab-sync-btn').className = tab === 'sync' ? activeCls : inactiveCls;
         }
 
         function saveFirebaseUrl() {
@@ -1208,24 +1337,46 @@
         }
 
         async function refreshAdminData() {
-            // Обновляем глобальный счётчик визитов
+            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
+
+            // 1. Загружаем уникальные устройства/входы
+            const localVisits = JSON.parse(localStorage.getItem(STORAGE_VISITS_LOG_KEY) || '[]');
+            const visitsMap = new Map();
+            localVisits.forEach(v => { if (v && v.deviceId) visitsMap.set(v.deviceId, v); });
+
+            if (fbUrl) {
+                try {
+                    const res = await fetch(`${fbUrl}/visits.json`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && typeof data === 'object') {
+                            Object.values(data).forEach(v => {
+                                if (v && v.deviceId) visitsMap.set(v.deviceId, v);
+                            });
+                        }
+                    }
+                } catch (e) {}
+            }
+            allVisits = Array.from(visitsMap.values());
+
+            // Обновляем счётчик уникальных людей
+            let globalUniqueCount = allVisits.length;
             try {
-                const res = await fetch('https://api.counterapi.dev/v1/suvorov7e2026/visits');
+                const res = await fetch('https://api.counterapi.dev/v1/suvorov7e2026unique/visits');
                 if (res.ok) {
                     const data = await res.json();
                     if (data && typeof data.count === 'number') {
-                        document.getElementById('stat-total-visits').textContent = data.count;
+                        globalUniqueCount = Math.max(data.count, allVisits.length);
                     }
                 }
             } catch (e) {}
+            document.getElementById('stat-total-visits').textContent = globalUniqueCount;
 
-            // Собираем локальные заявки
-            const localList = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
-            const mapById = new Map();
-            localList.forEach(item => mapById.set(item.id, item));
+            // 2. Загружаем заявки
+            const localOrders = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
+            const ordersMap = new Map();
+            localOrders.forEach(item => { if (item && item.id) ordersMap.set(item.id, item); });
 
-            // Подтягиваем из Firebase, если настроено
-            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
             if (fbUrl) {
                 try {
                     const res = await fetch(`${fbUrl}/orders.json`);
@@ -1233,18 +1384,21 @@
                         const data = await res.json();
                         if (data && typeof data === 'object') {
                             Object.values(data).forEach(item => {
-                                if (item && item.id) mapById.set(item.id, item);
+                                if (item && item.id) ordersMap.set(item.id, item);
                             });
                         }
                     }
                 } catch (e) {}
             }
+            allOrders = Array.from(ordersMap.values());
 
-            allOrders = Array.from(mapById.values());
             renderAdminUsers();
+            renderAdminVisits();
+            lucide.createIcons();
         }
 
         function getUserGroupKey(order) {
+            if (order.deviceId) return order.deviceId;
             const cleanPhone = (order.phone || '').replace(/\D/g, '');
             if (cleanPhone.length >= 6) return 'phone_' + cleanPhone;
             return 'name_' + (order.name || 'guest').toLowerCase().trim();
@@ -1267,7 +1421,6 @@
                         messages: []
                     };
                 }
-                // Обновляем профиль самыми свежими непустыми полями
                 if (ord.name && ord.name !== 'Гость без имени') groups[key].name = ord.name;
                 if (ord.phone && ord.phone !== 'Телефон не указан') groups[key].phone = ord.phone;
                 if (ord.org && ord.org !== 'Не указано') groups[key].org = ord.org;
@@ -1276,7 +1429,7 @@
             });
 
             const userList = Object.values(groups);
-            document.getElementById('stat-users-count').textContent = userList.length;
+            document.getElementById('stat-users-count').textContent = allOrders.length;
 
             const tabsContainer = document.getElementById('admin-user-tabs');
             const detailContainer = document.getElementById('admin-user-detail');
@@ -1291,7 +1444,6 @@
                 selectedUserKey = userList[0].key;
             }
 
-            // Рисуем отдельную вкладку на каждого пользователя
             tabsContainer.innerHTML = '';
             userList.forEach(user => {
                 const isActive = user.key === selectedUserKey;
@@ -1303,17 +1455,20 @@
                 btn.onclick = () => {
                     selectedUserKey = user.key;
                     renderAdminUsers();
+                    lucide.createIcons();
                 };
                 tabsContainer.appendChild(btn);
             });
 
-            // Рисуем персональную карточку и переписку только выбранного пользователя
             const activeUser = groups[selectedUserKey];
             const msgsHtml = activeUser.messages.map((m, idx) => `
-                <div class="p-3 rounded-2xl bg-[#0B0D12] border border-amber-500/20 space-y-1">
+                <div class="p-3 rounded-2xl bg-[#0B0D12] border border-amber-500/20 space-y-1.5">
                     <div class="flex items-center justify-between text-[10px] text-gray-400">
-                        <span>Сообщение #${idx + 1}</span>
-                        <span>${escapeHtml(m.createdAt)}</span>
+                        <span>Заявка #${idx + 1} • ${escapeHtml(m.createdAt)}</span>
+                        <button onclick="deleteSingleOrder('${escapeHtml(m.id)}')" title="Удалить эту заявку" class="text-red-400 hover:text-red-300 flex items-center gap-1">
+                            <i data-lucide="trash-2" class="w-3 h-3"></i>
+                            <span>Удалить</span>
+                        </button>
                     </div>
                     <p class="text-xs text-white leading-relaxed">${escapeHtml(m.note)}</p>
                 </div>
@@ -1325,7 +1480,7 @@
                         <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Карточка отправителя</div>
                         <h4 class="font-serif-title text-2xl font-bold text-white">${escapeHtml(activeUser.name)}</h4>
                     </div>
-                    <button onclick="deleteUserOrders('${activeUser.key}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-400/30 text-[11px] text-red-300">
+                    <button onclick="deleteUserOrders('${escapeHtml(activeUser.key)}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-400/30 text-[11px] text-red-300">
                         Удалить вкладку
                     </button>
                 </div>
@@ -1335,7 +1490,7 @@
                     <div><span class="text-gray-400">🏫 Класс / Организация:</span> <strong class="text-white">${escapeHtml(activeUser.org)}</strong></div>
                     <div><span class="text-gray-400">🔗 Доп. контакт:</span> <strong class="text-sky-300 select-all">${escapeHtml(activeUser.extra)}</strong></div>
                     <div class="text-[11px] text-gray-500 pt-1 border-t border-white/5">
-                        Устройство: ${escapeHtml(activeUser.device)} • Экран: ${escapeHtml(activeUser.screen)} • Язык: ${escapeHtml(activeUser.lang)}
+                        ID устройства: ${escapeHtml(activeUser.key)} • ${escapeHtml(activeUser.device)} (${escapeHtml(activeUser.screen)})
                     </div>
                 </div>
 
@@ -1348,13 +1503,110 @@
             `;
         }
 
-        function deleteUserOrders(userKey) {
+        // Удаление ОДНОЙ конкретной заявки
+        async function deleteSingleOrder(orderId) {
             const localList = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
-            const filtered = localList.filter(ord => getUserGroupKey(ord) !== userKey);
-            localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(filtered));
+            localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(localList.filter(o => o.id !== orderId)));
+
+            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
+            if (fbUrl) {
+                try { await fetch(`${fbUrl}/orders/${orderId}.json`, { method: 'DELETE' }); } catch (e) {}
+            }
+            await refreshAdminData();
+            showToast('Заявка удалена');
+        }
+
+        // Удаление всей вкладки пользователя
+        async function deleteUserOrders(userKey) {
+            const localList = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
+            const toDelete = allOrders.filter(ord => getUserGroupKey(ord) === userKey);
+            localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(localList.filter(ord => getUserGroupKey(ord) !== userKey)));
+
+            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
+            if (fbUrl) {
+                for (const item of toDelete) {
+                    try { await fetch(`${fbUrl}/orders/${item.id}.json`, { method: 'DELETE' }); } catch (e) {}
+                }
+            }
             selectedUserKey = null;
-            refreshAdminData();
+            await refreshAdminData();
             showToast('Вкладка пользователя удалена');
+        }
+
+        // Удаление ВСЕХ заявок целиком
+        async function clearAllOrders() {
+            if (!confirm('Удалить все заявки пользователей?')) return;
+            localStorage.removeItem(STORAGE_ORDERS_KEY);
+            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
+            if (fbUrl) {
+                try { await fetch(`${fbUrl}/orders.json`, { method: 'DELETE' }); } catch (e) {}
+            }
+            selectedUserKey = null;
+            await refreshAdminData();
+            showToast('Все заявки удалены');
+        }
+
+        // Отрисовка журнала уникальных входов
+        function renderAdminVisits() {
+            const container = document.getElementById('admin-visits-list');
+            if (allVisits.length === 0) {
+                container.innerHTML = '<div class="glass-card rounded-2xl p-5 text-center text-xs text-gray-400">Журнал входов пуст.</div>';
+                return;
+            }
+
+            container.innerHTML = allVisits.map(v => `
+                <div class="glass-card rounded-2xl p-3.5 flex items-start justify-between gap-2">
+                    <div class="space-y-1 text-xs min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-bold text-amber-200">${escapeHtml(v.userName || 'Посетитель')}</span>
+                            ${v.userOrg ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px]">${escapeHtml(v.userOrg)}</span>` : ''}
+                        </div>
+                        ${v.userPhone ? `<div class="text-gray-300">📞 ${escapeHtml(v.userPhone)}</div>` : ''}
+                        <div class="text-[11px] text-gray-400">
+                            Заходил(а): <strong class="text-white">${v.openCount || 1} раз(а)</strong> • Учтён как 1 человек
+                        </div>
+                        <div class="text-[10px] text-gray-500">
+                            Первый вход: ${escapeHtml(v.firstVisit)} • Последний: ${escapeHtml(v.lastVisit)}
+                        </div>
+                        <div class="text-[10px] text-gray-500 truncate">
+                            ${escapeHtml(v.deviceInfo || '')} • ID: ${escapeHtml(v.deviceId)}
+                        </div>
+                    </div>
+                    <button onclick="deleteSingleVisit('${escapeHtml(v.deviceId)}')" title="Удалить этот вход"
+                            class="shrink-0 p-2 rounded-xl bg-red-500/15 border border-red-400/30 text-red-300 hover:bg-red-500/25">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Удаление ОДНОГО входа
+        async function deleteSingleVisit(deviceId) {
+            const localVisits = JSON.parse(localStorage.getItem(STORAGE_VISITS_LOG_KEY) || '[]');
+            localStorage.setItem(STORAGE_VISITS_LOG_KEY, JSON.stringify(localVisits.filter(v => v.deviceId !== deviceId)));
+
+            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
+            if (fbUrl) {
+                try { await fetch(`${fbUrl}/visits/${deviceId}.json`, { method: 'DELETE' }); } catch (e) {}
+            }
+            await refreshAdminData();
+            showToast('Запись о входе удалена');
+        }
+
+        // Удаление ВСЕХ входов
+        async function clearAllVisits() {
+            if (!confirm('Полностью очистить журнал всех входов?')) return;
+            localStorage.removeItem(STORAGE_VISITS_LOG_KEY);
+            localStorage.setItem(STORAGE_LOCAL_OPEN_COUNT_KEY, '0');
+            document.getElementById('stat-local-visits').textContent = '0';
+
+            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
+            if (fbUrl) {
+                try { await fetch(`${fbUrl}/visits.json`, { method: 'DELETE' }); } catch (e) {}
+            }
+            await refreshAdminData();
+            document.getElementById('stat-total-visits').textContent = '0';
+            showToast('Все входы очищены');
         }
 
         function escapeHtml(str) {
@@ -1487,7 +1739,8 @@
             renderQuiz();
         }
 
-        trackVisit();
+        loadSavedUserProfile();
+        trackUniqueVisit();
         renderQuiz();
     </script>
 </body>
