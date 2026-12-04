@@ -107,9 +107,15 @@
 </head>
 <body class="pb-24">
 
+    <!-- Сверхмаленькая кнопка входа в админку в самом углу -->
+    <button onclick="openAdminLogin()" title="Панель управления" aria-label="Админ-панель"
+            class="fixed top-1 left-1 z-50 w-5 h-5 rounded-md bg-white/[0.03] hover:bg-amber-400/20 text-gray-600/40 hover:text-amber-300 flex items-center justify-center transition">
+        <i data-lucide="lock" class="w-2.5 h-2.5"></i>
+    </button>
+
     <!-- Верхняя шапка -->
     <header class="sticky top-0 z-40 bg-[#0B0D12]/95 backdrop-blur-md border-b border-amber-500/20 px-4 py-3">
-        <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+        <div class="max-w-md mx-auto flex items-center justify-between gap-2 pl-3">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 rounded-full bg-amber-500/15 border border-amber-400/50 flex items-center justify-center shrink-0">
                     <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
@@ -359,7 +365,6 @@
                     </h3>
                 </div>
 
-                <!-- Горизонтальные кнопки выбора наград -->
                 <div id="award-chips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
                     <button onclick="selectAward(0)" class="award-chip active shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-black transition">
                         Треуголка и портрет
@@ -378,7 +383,6 @@
                     </button>
                 </div>
 
-                <!-- Карточка выбранной награды -->
                 <div id="award-card" class="p-4 rounded-2xl bg-[#0D1017]/95 border border-amber-400/35 space-y-1.5">
                     <div class="flex items-center justify-between text-[11px]">
                         <span id="award-badge" class="font-bold uppercase tracking-wider text-amber-400">ВЕРШИНА ЁЛКИ • СИМВОЛ ПОЛКОВОДЦА</span>
@@ -405,7 +409,6 @@
                 </div>
 
                 <div class="space-y-2.5" id="questions-accordion">
-                    <!-- Вопрос 1 -->
                     <div class="rounded-2xl bg-[#0D1017]/90 border border-amber-500/20 overflow-hidden">
                         <button onclick="toggleQuestion(this)" class="w-full p-3.5 text-left flex items-center justify-between gap-2">
                             <span class="font-serif-title text-base font-bold text-amber-100">1. Что помогало А. В. Суворову побеждать во всех сражениях?</span>
@@ -418,7 +421,6 @@
                         </div>
                     </div>
 
-                    <!-- Вопрос 2 -->
                     <div class="rounded-2xl bg-[#0D1017]/90 border border-amber-500/20 overflow-hidden">
                         <button onclick="toggleQuestion(this)" class="w-full p-3.5 text-left flex items-center justify-between gap-2">
                             <span class="font-serif-title text-base font-bold text-amber-100">2. Как слабый мальчик стал героем своего времени?</span>
@@ -430,7 +432,6 @@
                         </div>
                     </div>
 
-                    <!-- Вопрос 3 -->
                     <div class="rounded-2xl bg-[#0D1017]/90 border border-amber-500/20 overflow-hidden">
                         <button onclick="toggleQuestion(this)" class="w-full p-3.5 text-left flex items-center justify-between gap-2">
                             <span class="font-serif-title text-base font-bold text-amber-100">3. Что им двигало и кого он воспитал?</span>
@@ -442,7 +443,6 @@
                         </div>
                     </div>
 
-                    <!-- Вопрос 4 -->
                     <div class="rounded-2xl bg-[#0D1017]/90 border border-amber-500/20 overflow-hidden">
                         <button onclick="toggleQuestion(this)" class="w-full p-3.5 text-left flex items-center justify-between gap-2">
                             <span class="font-serif-title text-base font-bold text-amber-100">4. Что его победы дали России в целом?</span>
@@ -454,7 +454,6 @@
                         </div>
                     </div>
 
-                    <!-- Вопрос 5 -->
                     <div class="rounded-2xl bg-[#0D1017]/90 border border-amber-500/20 overflow-hidden">
                         <button onclick="toggleQuestion(this)" class="w-full p-3.5 text-left flex items-center justify-between gap-2">
                             <span class="font-serif-title text-base font-bold text-amber-100">5. Какие награды и титулы получил Суворов?</span>
@@ -466,7 +465,6 @@
                         </div>
                     </div>
 
-                    <!-- Вопрос 6 -->
                     <div class="rounded-2xl bg-[#0D1017]/90 border border-amber-500/20 overflow-hidden">
                         <button onclick="toggleQuestion(this)" class="w-full p-3.5 text-left flex items-center justify-between gap-2">
                             <span class="font-serif-title text-base font-bold text-amber-100">6. Была ли семья и дети у А. В. Суворова?</span>
@@ -477,7 +475,6 @@
                         </div>
                     </div>
 
-                    <!-- Вопрос 7 -->
                     <div class="rounded-2xl bg-[#0D1017]/90 border border-amber-500/20 overflow-hidden">
                         <button onclick="toggleQuestion(this)" class="w-full p-3.5 text-left flex items-center justify-between gap-2">
                             <span class="font-serif-title text-base font-bold text-amber-100">7. Последние годы жизни полководца</span>
@@ -490,7 +487,7 @@
                 </div>
             </div>
 
-            <!-- Форма заявки на приобретение ёлки (Telegram + WhatsApp + MAX) -->
+            <!-- Форма заявки на приобретение ёлки (на сайт + Telegram + WhatsApp + MAX) -->
             <div class="tree-card rounded-3xl p-5 space-y-4">
                 <div>
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider mb-1.5">
@@ -507,37 +504,63 @@
 
                 <div class="space-y-2.5">
                     <div>
-                        <label class="block text-[11px] text-gray-300 mb-1">Ваше имя</label>
-                        <input id="order-name" type="text" placeholder="Например: Алексей" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
+                        <label class="block text-[11px] text-gray-300 mb-1">Ваше имя *</label>
+                        <input id="order-name" type="text" placeholder="Например: Алексей Иванов" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
                     </div>
 
                     <div>
-                        <label class="block text-[11px] text-gray-300 mb-1">Класс или контакт для связи</label>
-                        <input id="order-contact" type="text" placeholder="Например: 7А класс / +7..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
+                        <label class="block text-[11px] text-gray-300 mb-1">Номер телефона *</label>
+                        <input id="order-phone" type="tel" placeholder="+7 (999) 123-45-67" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
                     </div>
 
                     <div>
-                        <label class="block text-[11px] text-gray-300 mb-1">Пожелание или комментарий</label>
-                        <textarea id="order-note" rows="2" placeholder="Напишите удобное время или вопрос..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400"></textarea>
+                        <label class="block text-[11px] text-gray-300 mb-1">Класс, организация или должность</label>
+                        <input id="order-org" type="text" placeholder="Например: 7А класс / Школа / Родительский комитет" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-gray-300 mb-1">Дополнительный контакт (Telegram / почта / кабинет)</label>
+                        <input id="order-extra" type="text" placeholder="Например: @username или каб. 304" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-gray-300 mb-1">Сообщение или пожелание</label>
+                        <textarea id="order-note" rows="2" placeholder="Напишите удобное время, вопрос или предложение..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12]/90 border border-emerald-500/30 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400"></textarea>
                     </div>
                 </div>
 
-                <!-- Кнопки отправки в 3 мессенджера -->
+                <!-- Главная кнопка: отправка прямо в админку сайта -->
                 <div class="space-y-2 pt-1">
-                    <button onclick="sendOrder('tg')" class="w-full py-3 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-lg">
-                        <i data-lucide="send" class="w-4 h-4"></i>
-                        <span>Отправить в Telegram (админу 7Е)</span>
+                    <button onclick="submitSiteOrder()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-black font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-lg shadow-amber-950/40">
+                        <i data-lucide="inbox" class="w-4 h-4"></i>
+                        <span>Отправить заявку прямо на сайт (админу 7Е)</span>
                     </button>
 
-                    <button onclick="sendOrder('wa')" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-lg">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        <span>Отправить в WhatsApp (админу 7Е)</span>
-                    </button>
+                    <div id="site-order-success" class="hidden p-3 rounded-xl bg-emerald-950/80 border border-emerald-400/50 text-xs text-emerald-200 text-center">
+                        Заявка успешно отправлена на сайт! Администратор 7Е класса увидит её в своей панели.
+                    </div>
 
-                    <button onclick="sendOrder('max')" class="w-full py-3 px-4 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-lg">
-                        <i data-lucide="message-square" class="w-4 h-4"></i>
-                        <span>Отправить в MAX (админу 7Е)</span>
-                    </button>
+                    <div class="pt-2 border-t border-white/10">
+                        <div class="text-[10px] text-center text-gray-400 uppercase tracking-wider mb-2">
+                            Или продублировать в мессенджер:
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="sendOrder('tg')" class="py-2.5 px-2 rounded-xl bg-sky-500/90 hover:bg-sky-400 text-white font-semibold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                <span>Telegram</span>
+                            </button>
+
+                            <button onclick="sendOrder('wa')" class="py-2.5 px-2 rounded-xl bg-emerald-500/90 hover:bg-emerald-400 text-black font-semibold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </button>
+
+                            <button onclick="sendOrder('max')" class="py-2.5 px-2 rounded-xl bg-indigo-500/90 hover:bg-indigo-400 text-white font-semibold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                                <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                                <span>MAX</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -780,6 +803,129 @@
         <p id="zoom-caption" class="text-center text-sm text-amber-200 font-serif-title mt-3 px-4"></p>
     </div>
 
+    <!-- ==================== МОДАЛЬНОЕ ОКНО ВХОДА В АДМИНКУ ==================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md p-4 flex items-center justify-center">
+        <div class="glass-card w-full max-w-sm rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-amber-300"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif-title text-xl font-bold text-white">Панель администратора</h3>
+                        <p class="text-[11px] text-gray-400">Доступ для 7Е класса</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminLogin()" class="w-8 h-8 rounded-full bg-white/5 text-gray-400 flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs text-gray-300">Введите пароль доступа</label>
+                <input id="admin-pass-input" type="password" onkeydown="if(event.key==='Enter') checkAdminPass()" placeholder="••••••••••••"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12] border border-amber-500/30 text-sm text-white focus:outline-none focus:border-amber-400">
+                <p id="admin-pass-error" class="hidden text-xs text-red-400">Неверный пароль. Попробуйте снова.</p>
+            </div>
+
+            <button onclick="checkAdminPass()" class="w-full py-2.5 rounded-xl bg-amber-400 text-black font-bold text-sm">
+                Войти в админку
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== ПОЛНОЭКРАННАЯ АДМИН-ПАНЕЛЬ ==================== -->
+    <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden bg-[#090B10] overflow-y-auto p-4 pb-12">
+        <div class="max-w-lg mx-auto space-y-4">
+            <!-- Шапка админки -->
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/50 flex items-center justify-center">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 text-amber-300"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-serif-title text-xl font-bold text-white leading-tight">Админка 7Е • Ёлка 2026</h2>
+                        <span class="text-[11px] text-emerald-400">Статистика и заявки пользователей</span>
+                    </div>
+                </div>
+                <button onclick="closeAdminPanel()" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs text-gray-200 font-semibold">
+                    Закрыть
+                </button>
+            </div>
+
+            <!-- Блок статистики посещений и заявок -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <div class="glass-card rounded-2xl p-3 text-center">
+                    <div class="text-[10px] text-gray-400 uppercase">Всего визитов</div>
+                    <div id="stat-total-visits" class="font-serif-title text-2xl font-bold text-amber-300 mt-0.5">—</div>
+                    <div class="text-[10px] text-emerald-400">Общий счётчик</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 text-center">
+                    <div class="text-[10px] text-gray-400 uppercase">С этого устр.</div>
+                    <div id="stat-local-visits" class="font-serif-title text-2xl font-bold text-white mt-0.5">1</div>
+                    <div class="text-[10px] text-gray-400">Сессий</div>
+                </div>
+                <div class="glass-card rounded-2xl p-3 text-center">
+                    <div class="text-[10px] text-gray-400 uppercase">Пользователей</div>
+                    <div id="stat-users-count" class="font-serif-title text-2xl font-bold text-emerald-300 mt-0.5">0</div>
+                    <div class="text-[10px] text-gray-400">Оставивших заявки</div>
+                </div>
+            </div>
+
+            <!-- Переключатель разделов админки: Заявки / Облако -->
+            <div class="flex gap-2">
+                <button id="admin-subtab-orders-btn" onclick="switchAdminSubtab('orders')" class="flex-1 py-2 rounded-xl bg-amber-400 text-black font-bold text-xs">
+                    Заявки по пользователям
+                </button>
+                <button id="admin-subtab-sync-btn" onclick="switchAdminSubtab('sync')" class="flex-1 py-2 rounded-xl bg-[#161A24] text-gray-300 border border-amber-500/20 font-semibold text-xs">
+                    Синхронизация (Облако)
+                </button>
+            </div>
+
+            <!-- Раздел 1: Заявки с отдельной вкладкой на каждого пользователя -->
+            <div id="admin-subtab-orders" class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs text-gray-400">Выберите пользователя (отдельная вкладка):</span>
+                    <button onclick="refreshAdminData()" class="text-xs text-amber-300 flex items-center gap-1">
+                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                        <span>Обновить</span>
+                    </button>
+                </div>
+
+                <!-- Вкладки (чипы) отдельных пользователей -->
+                <div id="admin-user-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+                <!-- Детальная карточка выбранного пользователя -->
+                <div id="admin-user-detail" class="glass-card rounded-3xl p-4 space-y-3">
+                    <div class="text-center py-6 text-xs text-gray-400">
+                        Пока нет заявок, отправленных через форму на сайте.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Раздел 2: Подключение общей облачной базы (Firebase) для синхронизации между телефонами -->
+            <div id="admin-subtab-sync" class="hidden glass-card rounded-3xl p-4 space-y-3">
+                <h3 class="font-serif-title text-xl font-bold text-white">Облачная база заявок (для GitHub Pages)</h3>
+                <p class="text-xs text-gray-300 leading-relaxed">
+                    По умолчанию заявки сохраняются в браузере устройства. Чтобы вы со своего телефона видели заявки, которые отправили другие люди со своих телефонов, вставьте ссылку на бесплатную базу <strong>Firebase Realtime Database</strong> (формата <code class="text-amber-300">https://ваш-проект.firebaseio.com</code>):
+                </p>
+                <input id="firebase-url-input" type="url" placeholder="https://example-default-rtdb.firebaseio.com"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D12] border border-amber-500/30 text-xs text-white">
+                <div class="flex gap-2">
+                    <button onclick="saveFirebaseUrl()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-black font-bold text-xs">
+                        Сохранить и подключить
+                    </button>
+                    <button onclick="clearFirebaseUrl()" class="px-3 py-2.5 rounded-xl bg-white/10 text-gray-300 text-xs">
+                        Сбросить
+                    </button>
+                </div>
+                <p class="text-[11px] text-gray-400 leading-relaxed">
+                    Подсказка: в Firebase Console → Realtime Database → Rules установите <code class="text-emerald-300">".read": true, ".write": true</code>, и все заявки со всех устройств будут мгновенно приходить сюда.
+                </p>
+            </div>
+        </div>
+    </div>
+
     <!-- Всплывающее уведомление (Toast) -->
     <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-amber-400 text-black text-xs font-bold shadow-xl">
         Скопировано!
@@ -788,13 +934,51 @@
     <script>
         lucide.createIcons();
 
-        // Обработка отсутствующих файлов (показывает точную подсказку имени .png)
+        // ==================== НАСТРОЙКИ АДМИНКИ И ХРАНИЛИЩА ====================
+        const ADMIN_PASSWORDS = [
+            'Suvorovtree2026',
+            'suvorovtree26',
+            'svt26',
+            'svt2026',
+            'root26',
+            'root2026'
+        ];
+        const STORAGE_ORDERS_KEY = 'suvorov_7e_orders_v1';
+        const STORAGE_VISITS_KEY = 'suvorov_7e_local_visits_v1';
+        const STORAGE_FB_KEY = 'suvorov_7e_firebase_url_v1';
+
+        let allOrders = [];
+        let selectedUserKey = null;
+
+        // ==================== УЧЁТ ПОСЕТИТЕЛЕЙ САЙТА ====================
+        async function trackVisit() {
+            // Локальный счётчик
+            let localVisits = parseInt(localStorage.getItem(STORAGE_VISITS_KEY) || '0', 10) + 1;
+            localStorage.setItem(STORAGE_VISITS_KEY, String(localVisits));
+            document.getElementById('stat-local-visits').textContent = localVisits;
+
+            // Глобальный счётчик через CounterAPI (работает на статическом GitHub Pages без сервера)
+            try {
+                const res = await fetch('https://api.counterapi.dev/v1/suvorov7e2026/visits/up');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && typeof data.count === 'number') {
+                        document.getElementById('stat-total-visits').textContent = data.count;
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            document.getElementById('stat-total-visits').textContent = localVisits;
+        }
+
+        // ==================== ОБРАБОТКА ОТСУТСТВУЮЩИХ PNG ФАЙЛОВ ====================
         function markMissing(imgEl) {
             const frame = imgEl.closest('.img-frame');
             if (frame) frame.classList.add('missing');
         }
 
-        // Переключение вкладок
+        // ==================== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК САЙТА ====================
         function switchTab(tabId) {
             document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
             const target = document.getElementById('tab-' + tabId);
@@ -806,13 +990,11 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Полноэкранный зум картинок
+        // ==================== ЗУМ КАРТИНОК И ЦИТАТЫ ====================
         function openZoom(src, caption) {
             const modal = document.getElementById('zoom-modal');
-            const img = document.getElementById('zoom-img');
-            const cap = document.getElementById('zoom-caption');
-            img.src = src;
-            cap.textContent = caption;
+            document.getElementById('zoom-img').src = src;
+            document.getElementById('zoom-caption').textContent = caption;
             modal.classList.remove('hidden');
         }
 
@@ -820,7 +1002,6 @@
             document.getElementById('zoom-modal').classList.add('hidden');
         }
 
-        // Копирование цитат
         function copyQuote(el) {
             const text = el.querySelector('p').textContent;
             navigator.clipboard?.writeText(text);
@@ -831,10 +1012,10 @@
             const t = document.getElementById('toast');
             t.textContent = msg;
             t.classList.remove('hidden');
-            setTimeout(() => t.classList.add('hidden'), 2200);
+            setTimeout(() => t.classList.add('hidden'), 2400);
         }
 
-        // Награды и символы Суворова на ёлке (по фото 25067, 25070, 25083)
+        // ==================== НАГРАДЫ И СИМВОЛЫ СУВОРОВА НА ЁЛКЕ ====================
         const AWARDS_DATA = [
             {
                 badge: 'ВЕРШИНА ЁЛКИ • СИМВОЛ ПОЛКОВОДЦА',
@@ -871,15 +1052,12 @@
             document.getElementById('award-desc').textContent = item.desc;
 
             document.querySelectorAll('.award-chip').forEach((btn, i) => {
-                if (i === idx) {
-                    btn.className = 'award-chip active shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-black transition';
-                } else {
-                    btn.className = 'award-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#131722] text-gray-300 border border-amber-500/25 transition';
-                }
+                btn.className = i === idx
+                    ? 'award-chip active shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-black transition'
+                    : 'award-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#131722] text-gray-300 border border-amber-500/25 transition';
             });
         }
 
-        // Аккордеон 7 вопросов
         function toggleQuestion(btn) {
             const body = btn.nextElementSibling;
             const icon = btn.querySelector('svg');
@@ -888,17 +1066,68 @@
             if (icon) icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
         }
 
-        // Отправка заявки в Telegram / WhatsApp / MAX
-        function sendOrder(platform) {
-            const name = document.getElementById('order-name').value.trim() || 'Не указано';
-            const contact = document.getElementById('order-contact').value.trim() || 'Не указан';
-            const note = document.getElementById('order-note').value.trim() || 'Без комментариев';
+        // ==================== ОТПРАВКА ЗАЯВКИ ВНУТРЬ САЙТА И В МЕССЕНДЖЕРЫ ====================
+        function getOrderFormValues() {
+            return {
+                name: document.getElementById('order-name').value.trim(),
+                phone: document.getElementById('order-phone').value.trim(),
+                org: document.getElementById('order-org').value.trim(),
+                extra: document.getElementById('order-extra').value.trim(),
+                note: document.getElementById('order-note').value.trim()
+            };
+        }
 
+        async function submitSiteOrder() {
+            const vals = getOrderFormValues();
+            if (!vals.name && !vals.phone && !vals.note) {
+                showToast('Укажите хотя бы имя, телефон или сообщение');
+                return;
+            }
+
+            const newEntry = {
+                id: 'ord_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name: vals.name || 'Гость без имени',
+                phone: vals.phone || 'Телефон не указан',
+                org: vals.org || 'Не указано',
+                extra: vals.extra || 'Не указан',
+                note: vals.note || 'Без комментариев',
+                createdAt: new Date().toLocaleString('ru-RU'),
+                device: navigator.platform || 'Устройство',
+                screen: `${window.innerWidth}x${window.innerHeight}`,
+                lang: navigator.language || 'ru'
+            };
+
+            // 1. Сохраняем локально
+            const localList = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
+            localList.push(newEntry);
+            localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(localList));
+
+            // 2. Если подключена облачная база Firebase — отправляем и туда
+            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
+            if (fbUrl) {
+                try {
+                    await fetch(`${fbUrl}/orders.json`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(newEntry)
+                    });
+                } catch (e) {}
+            }
+
+            document.getElementById('site-order-success').classList.remove('hidden');
+            document.getElementById('order-note').value = '';
+            showToast('Заявка отправлена на сайт!');
+        }
+
+        function sendOrder(platform) {
+            const vals = getOrderFormValues();
             const message =
                 `🎄 Заявка на новогоднюю ёлку 2026 «А. В. Суворов» (7Е класс)\n` +
-                `👤 Имя: ${name}\n` +
-                `🏫 Класс / Контакт: ${contact}\n` +
-                `💬 Комментарий: ${note}\n` +
+                `👤 Имя: ${vals.name || 'Не указано'}\n` +
+                `📞 Телефон: ${vals.phone || 'Не указан'}\n` +
+                `🏫 Класс / Организация: ${vals.org || 'Не указано'}\n` +
+                `🔗 Доп. контакт: ${vals.extra || 'Не указан'}\n` +
+                `💬 Сообщение: ${vals.note || 'Без комментариев'}\n` +
                 `📌 Заявку прочитает администратор из 7Е класса.`;
 
             navigator.clipboard?.writeText(message);
@@ -917,7 +1146,226 @@
             window.open(url, '_blank');
         }
 
-        // Фильтр походов
+        // ==================== ЛОГИКА АДМИН-ПАНЕЛИ ====================
+        function openAdminLogin() {
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('admin-pass-error').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function checkAdminPass() {
+            const val = document.getElementById('admin-pass-input').value.trim();
+            if (ADMIN_PASSWORDS.includes(val)) {
+                closeAdminLogin();
+                openAdminPanel();
+            } else {
+                document.getElementById('admin-pass-error').classList.remove('hidden');
+            }
+        }
+
+        async function openAdminPanel() {
+            document.getElementById('admin-panel-modal').classList.remove('hidden');
+            document.getElementById('firebase-url-input').value = localStorage.getItem(STORAGE_FB_KEY) || '';
+            await refreshAdminData();
+            lucide.createIcons();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('admin-panel-modal').classList.add('hidden');
+        }
+
+        function switchAdminSubtab(tab) {
+            const isOrders = tab === 'orders';
+            document.getElementById('admin-subtab-orders').classList.toggle('hidden', !isOrders);
+            document.getElementById('admin-subtab-sync').classList.toggle('hidden', isOrders);
+
+            document.getElementById('admin-subtab-orders-btn').className = isOrders
+                ? 'flex-1 py-2 rounded-xl bg-amber-400 text-black font-bold text-xs'
+                : 'flex-1 py-2 rounded-xl bg-[#161A24] text-gray-300 border border-amber-500/20 font-semibold text-xs';
+
+            document.getElementById('admin-subtab-sync-btn').className = !isOrders
+                ? 'flex-1 py-2 rounded-xl bg-amber-400 text-black font-bold text-xs'
+                : 'flex-1 py-2 rounded-xl bg-[#161A24] text-gray-300 border border-amber-500/20 font-semibold text-xs';
+        }
+
+        function saveFirebaseUrl() {
+            const url = document.getElementById('firebase-url-input').value.trim();
+            localStorage.setItem(STORAGE_FB_KEY, url);
+            showToast('Настройки облака сохранены');
+            refreshAdminData();
+        }
+
+        function clearFirebaseUrl() {
+            localStorage.removeItem(STORAGE_FB_KEY);
+            document.getElementById('firebase-url-input').value = '';
+            showToast('Облако отключено');
+            refreshAdminData();
+        }
+
+        async function refreshAdminData() {
+            // Обновляем глобальный счётчик визитов
+            try {
+                const res = await fetch('https://api.counterapi.dev/v1/suvorov7e2026/visits');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && typeof data.count === 'number') {
+                        document.getElementById('stat-total-visits').textContent = data.count;
+                    }
+                }
+            } catch (e) {}
+
+            // Собираем локальные заявки
+            const localList = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
+            const mapById = new Map();
+            localList.forEach(item => mapById.set(item.id, item));
+
+            // Подтягиваем из Firebase, если настроено
+            const fbUrl = (localStorage.getItem(STORAGE_FB_KEY) || '').trim().replace(/\/+$/, '');
+            if (fbUrl) {
+                try {
+                    const res = await fetch(`${fbUrl}/orders.json`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && typeof data === 'object') {
+                            Object.values(data).forEach(item => {
+                                if (item && item.id) mapById.set(item.id, item);
+                            });
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            allOrders = Array.from(mapById.values());
+            renderAdminUsers();
+        }
+
+        function getUserGroupKey(order) {
+            const cleanPhone = (order.phone || '').replace(/\D/g, '');
+            if (cleanPhone.length >= 6) return 'phone_' + cleanPhone;
+            return 'name_' + (order.name || 'guest').toLowerCase().trim();
+        }
+
+        function renderAdminUsers() {
+            const groups = {};
+            allOrders.forEach(ord => {
+                const key = getUserGroupKey(ord);
+                if (!groups[key]) {
+                    groups[key] = {
+                        key,
+                        name: ord.name,
+                        phone: ord.phone,
+                        org: ord.org,
+                        extra: ord.extra,
+                        device: ord.device,
+                        screen: ord.screen,
+                        lang: ord.lang,
+                        messages: []
+                    };
+                }
+                // Обновляем профиль самыми свежими непустыми полями
+                if (ord.name && ord.name !== 'Гость без имени') groups[key].name = ord.name;
+                if (ord.phone && ord.phone !== 'Телефон не указан') groups[key].phone = ord.phone;
+                if (ord.org && ord.org !== 'Не указано') groups[key].org = ord.org;
+                if (ord.extra && ord.extra !== 'Не указан') groups[key].extra = ord.extra;
+                groups[key].messages.push(ord);
+            });
+
+            const userList = Object.values(groups);
+            document.getElementById('stat-users-count').textContent = userList.length;
+
+            const tabsContainer = document.getElementById('admin-user-tabs');
+            const detailContainer = document.getElementById('admin-user-detail');
+
+            if (userList.length === 0) {
+                tabsContainer.innerHTML = '';
+                detailContainer.innerHTML = '<div class="text-center py-6 text-xs text-gray-400">Пока нет заявок, отправленных через форму на сайте.</div>';
+                return;
+            }
+
+            if (!selectedUserKey || !groups[selectedUserKey]) {
+                selectedUserKey = userList[0].key;
+            }
+
+            // Рисуем отдельную вкладку на каждого пользователя
+            tabsContainer.innerHTML = '';
+            userList.forEach(user => {
+                const isActive = user.key === selectedUserKey;
+                const btn = document.createElement('button');
+                btn.className = isActive
+                    ? 'shrink-0 px-3.5 py-2 rounded-xl bg-emerald-400 text-black font-bold text-xs flex items-center gap-1.5 transition'
+                    : 'shrink-0 px-3.5 py-2 rounded-xl bg-[#161A24] text-gray-200 border border-emerald-500/30 font-medium text-xs flex items-center gap-1.5 transition';
+                btn.innerHTML = `<span>${escapeHtml(user.name)}</span><span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-black/20 text-black' : 'bg-white/10 text-amber-300'}">${user.messages.length}</span>`;
+                btn.onclick = () => {
+                    selectedUserKey = user.key;
+                    renderAdminUsers();
+                };
+                tabsContainer.appendChild(btn);
+            });
+
+            // Рисуем персональную карточку и переписку только выбранного пользователя
+            const activeUser = groups[selectedUserKey];
+            const msgsHtml = activeUser.messages.map((m, idx) => `
+                <div class="p-3 rounded-2xl bg-[#0B0D12] border border-amber-500/20 space-y-1">
+                    <div class="flex items-center justify-between text-[10px] text-gray-400">
+                        <span>Сообщение #${idx + 1}</span>
+                        <span>${escapeHtml(m.createdAt)}</span>
+                    </div>
+                    <p class="text-xs text-white leading-relaxed">${escapeHtml(m.note)}</p>
+                </div>
+            `).join('');
+
+            detailContainer.innerHTML = `
+                <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Карточка отправителя</div>
+                        <h4 class="font-serif-title text-2xl font-bold text-white">${escapeHtml(activeUser.name)}</h4>
+                    </div>
+                    <button onclick="deleteUserOrders('${activeUser.key}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-400/30 text-[11px] text-red-300">
+                        Удалить вкладку
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2 text-xs bg-[#0B0D12]/90 p-3 rounded-2xl border border-white/5">
+                    <div><span class="text-gray-400">📞 Телефон:</span> <strong class="text-amber-200 select-all">${escapeHtml(activeUser.phone)}</strong></div>
+                    <div><span class="text-gray-400">🏫 Класс / Организация:</span> <strong class="text-white">${escapeHtml(activeUser.org)}</strong></div>
+                    <div><span class="text-gray-400">🔗 Доп. контакт:</span> <strong class="text-sky-300 select-all">${escapeHtml(activeUser.extra)}</strong></div>
+                    <div class="text-[11px] text-gray-500 pt-1 border-t border-white/5">
+                        Устройство: ${escapeHtml(activeUser.device)} • Экран: ${escapeHtml(activeUser.screen)} • Язык: ${escapeHtml(activeUser.lang)}
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                        Сообщения от этого пользователя (${activeUser.messages.length}):
+                    </div>
+                    ${msgsHtml}
+                </div>
+            `;
+        }
+
+        function deleteUserOrders(userKey) {
+            const localList = JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY) || '[]');
+            const filtered = localList.filter(ord => getUserGroupKey(ord) !== userKey);
+            localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(filtered));
+            selectedUserKey = null;
+            refreshAdminData();
+            showToast('Вкладка пользователя удалена');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // ==================== ФИЛЬТР ПОХОДОВ ====================
         function filterCampaigns(cat, btn) {
             document.querySelectorAll('.camp-filter').forEach(b => {
                 b.className = 'camp-filter shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#161A24] text-gray-300 border border-amber-500/20';
@@ -929,7 +1377,7 @@
             });
         }
 
-        // Викторина
+        // ==================== ВИКТОРИНА ====================
         const QUIZ = [
             {
                 q: 'Сколько сражений провёл А. В. Суворов за всю свою военную карьеру?',
@@ -1039,6 +1487,7 @@
             renderQuiz();
         }
 
+        trackVisit();
         renderQuiz();
     </script>
 </body>
